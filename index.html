@@ -194,6 +194,12 @@ footer .legal a:hover { color: var(--fg); }
 .player-close { align-self: flex-end; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; color: #10232a; font-size: 18px; cursor: pointer; }
 .player-frame { position: relative; aspect-ratio: 16 / 9; width: 100%; background: #000; border-radius: 12px; overflow: hidden; }
 .player-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.yt-consent { position: absolute; inset: 0; background: #000 center / cover no-repeat; display: grid; place-items: center; padding: 16px; }
+.yt-consent-in { max-width: 380px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center;
+  background: rgba(10, 10, 11, .86); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+.yt-consent p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--fg); }
+.yt-play { font: 700 15px/1 var(--font-body); color: var(--accent-ink); background: var(--accent); border: 0; border-radius: 12px; padding: 13px 22px; cursor: pointer; }
+.yt-consent a { font-size: 13px; color: var(--muted); text-underline-offset: 3px; }
 
 /* Vertical videos (Reels / Shorts) */
 .work.v .cover { aspect-ratio: 9 / 16; }
@@ -456,6 +462,7 @@ footer .legal a:hover { color: var(--fg); }
     aboutText2: 'Обожнюю вкладати душу у свою творчість: передавати атмосферу, емоції та ваше бачення так, щоб кожен ролик був живим.',
     aboutText3: 'Знімаю та монтую рекламу, концерти, заходи, інтерв\u2019ю й подкасти, бекстейджі та контент для соцмереж. Реалізую ваш задум від ідеї до готового відео, використовуючи сучасну техніку, нові технології та штучний інтелект.',
     aboutText4: 'Переглянути портфоліо',
+    ytNote: 'Відео розміщене на YouTube. Після натискання «Відтворити» YouTube (Google) отримає вашу IP-адресу та інші технічні дані.', ytPlay: 'Відтворити', ytMore: 'Детальніше',
     s_all: 'Усі', s_event: 'Івенти', s_concert: 'Концерти', s_backstage: 'Бекстейджі', s_expert: 'Експертні відео', s_promo: 'Промо-ролики',
     live: 'Концерти, івенти, бекстейдж', concert: 'Концерти', soon: 'скоро', emptyTitle: 'Скоро тут з\u2019являться відео', emptyText: 'Я саме готую ці роботи для сайту. Поки що їх можна подивитися в Instagram.', showreel: 'Шоурил', social: 'Social Media', backstage: 'Бекстейджі', event: 'Івенти', wedding: 'Весілля', commercial: 'Реклама', youtube: 'Подкасти та інтерв\u2019ю', ai: 'AI-відео', business: 'Просування бізнесу',
     rShoot: 'Зйомка', rEdit: 'Монтаж', rColor: 'Колір'
@@ -468,6 +475,7 @@ footer .legal a:hover { color: var(--fg); }
     aboutText2: 'Ich stecke Herzblut in meine Arbeit und fange Atmosphäre, Emotionen und Ihre Vision so ein, dass jedes Video lebendig wirkt.',
     aboutText3: 'Ich drehe und schneide Werbung, Konzerte, Events, Interviews und Podcasts, Backstage-Videos und Social-Media-Content. Ich setze Ihre Idee von der ersten Skizze bis zum fertigen Video um – mit moderner Technik, neuen Technologien und künstlicher Intelligenz.',
     aboutText4: 'Zum Portfolio',
+    ytNote: 'Dieses Video liegt auf YouTube. Wenn Sie auf „Abspielen“ klicken, erhält YouTube (Google) Ihre IP-Adresse und weitere technische Daten.', ytPlay: 'Abspielen', ytMore: 'Datenschutz',
     s_all: 'Alle', s_event: 'Events', s_concert: 'Konzerte', s_backstage: 'Backstage', s_expert: 'Experten-Videos', s_promo: 'Promo-Videos',
     live: 'Konzerte, Events, Backstage', concert: 'Konzerte', soon: 'bald', emptyTitle: 'Hier kommen bald Videos', emptyText: 'Ich bereite diese Arbeiten gerade für die Website vor. Bis dahin finden Sie sie auf Instagram.', showreel: 'Showreel', social: 'Social Media', backstage: 'Backstage', event: 'Events', wedding: 'Hochzeit', commercial: 'Werbung', youtube: 'Podcasts & Interviews', ai: 'KI-Video', business: 'Business-Marketing',
     rShoot: 'Dreh', rEdit: 'Schnitt', rColor: 'Color'
@@ -480,6 +488,7 @@ footer .legal a:hover { color: var(--fg); }
     aboutText2: 'I love putting my heart into my work: capturing the atmosphere, the emotion and your vision so that every video feels alive.',
     aboutText3: 'I shoot and edit commercials, concerts, events, interviews and podcasts, backstage videos and social media content. I take your idea from the first concept to the finished video, using modern equipment, new technology and artificial intelligence.',
     aboutText4: 'View portfolio',
+    ytNote: 'This video is hosted on YouTube. When you press “Play”, YouTube (Google) receives your IP address and other technical data.', ytPlay: 'Play', ytMore: 'Privacy policy',
     s_all: 'All', s_event: 'Events', s_concert: 'Concerts', s_backstage: 'Backstage', s_expert: 'Expert videos', s_promo: 'Promo videos',
     live: 'Concerts, events, backstage', concert: 'Concerts', soon: 'soon', emptyTitle: 'Videos coming soon', emptyText: 'I am preparing these projects for the site. Meanwhile you can watch them on Instagram.', showreel: 'Showreel', social: 'Social Media', backstage: 'Backstage', event: 'Events', wedding: 'Wedding', commercial: 'Commercials', youtube: 'Podcasts & interviews', ai: 'AI video', business: 'Business promotion',
     rShoot: 'Shoot', rEdit: 'Edit', rColor: 'Color'
@@ -638,13 +647,32 @@ footer .legal a:hover { color: var(--fg); }
   document.addEventListener('visibilitychange', syncBg);
 
   var player = document.getElementById('player'), frame = document.getElementById('player-frame'), lastFocus = null;
+  // nothing is sent to YouTube until the visitor agrees; the agreement lasts for this browser tab only
+  var ytOk = false;
+  try { ytOk = sessionStorage.getItem('yt-ok') === '1'; } catch (e) {}
+  function embed(id) {
+    frame.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="YouTube video"></iframe>';
+  }
   function openPlayer(id, vertical) {
     player.classList.toggle('v', !!vertical);
     lastFocus = document.activeElement;
-    frame.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="YouTube video"></iframe>';
+    if (ytOk) embed(id);
+    else {
+      var t = T[lang];
+      frame.innerHTML = '<div class="yt-consent" style="background-image:url(media/thumbs/' + id + '.jpg)"><div class="yt-consent-in">' +
+        '<p>' + esc(t.ytNote) + '</p>' +
+        '<button type="button" class="yt-play">▶ ' + esc(t.ytPlay) + '</button>' +
+        '<a href="datenschutz.html" target="_blank" rel="noopener">' + esc(t.ytMore) + '</a></div></div>';
+      frame.querySelector('.yt-play').addEventListener('click', function () {
+        ytOk = true;
+        try { sessionStorage.setItem('yt-ok', '1'); } catch (e) {}
+        embed(id);
+      });
+    }
     player.hidden = false;
     document.body.style.overflow = 'hidden';
-    document.getElementById('player-close').focus();
+    var b = frame.querySelector('.yt-play');
+    (b || document.getElementById('player-close')).focus();
   }
   function closePlayer() {
     player.hidden = true; frame.innerHTML = ''; document.body.style.overflow = '';
