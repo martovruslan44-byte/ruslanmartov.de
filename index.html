@@ -135,9 +135,21 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
 .brands li { font: 700 14px/1 var(--font-body); color: var(--fg); border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 10px 12px; letter-spacing: .02em; }
 .brands li.more { background: none; border-color: transparent; color: var(--muted); font-weight: 500; padding-inline: 4px; }
 .about .about-lead { color: var(--fg); font-weight: 600; }
-.filters { display: flex; flex-wrap: wrap; gap: 8px; }
-.filters button { font: 600 13px/1 var(--font-body); color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 9px 13px; cursor: pointer; }
-.filters button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.filters { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line);
+  margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding-inline: max(16px, env(safe-area-inset-left, 0px)); }
+.filters::-webkit-scrollbar { display: none; }
+.filters button { flex: none; display: flex; align-items: center; gap: 8px; font: 600 14px/1 var(--font-body); color: var(--muted);
+  background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 14px 12px; cursor: pointer; white-space: nowrap; }
+.filters button:hover { color: var(--fg); }
+.filters button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); }
+.filters .n { font: 500 11px/1 var(--font-mono); color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 3px 5px; }
+.filters button[aria-selected="true"] .n { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+.filters .soon { font: 600 10px/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.empty { grid-column: 1 / -1; border: 1px dashed var(--line); border-radius: 14px; padding: 36px 20px; text-align: center; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.empty strong { font-family: var(--font-display); font-weight: 500; font-size: 20px; }
+.empty p { margin: 0; color: var(--muted); max-width: 42ch; }
+.empty a { color: var(--accent); font-weight: 700; text-decoration: none; }
+@media (min-width: 900px) { .filters { margin-inline: 0; padding-inline: 0; } }
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
 .work { display: flex; flex-direction: column; gap: 8px; min-width: 0; color: inherit; text-decoration: none; }
 .work.feat { grid-column: 1 / -1; }
@@ -392,7 +404,7 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
     aboutText2: 'Обожнюю вкладати душу у свою творчість: передавати атмосферу, емоції та ваше бачення так, щоб кожен ролик був живим.',
     aboutText3: 'Знімаю та монтую рекламу, концерти, заходи, інтерв\u2019ю й подкасти, бекстейджі та контент для соцмереж. Реалізую ваш задум від ідеї до готового відео, використовуючи сучасну техніку, нові технології та штучний інтелект.',
     aboutText4: 'Нижче — приклади моїх робіт.',
-    all: 'Усі', showreel: 'Шоурил', social: 'Соцмережі', backstage: 'Бекстейджі', event: 'Заходи', wedding: 'Весілля', commercial: 'Реклама', youtube: 'YouTube-випуски', ai: 'AI-відео', business: 'Просування бізнесу',
+    concert: 'Концерти', soon: 'скоро', emptyTitle: 'Скоро тут з\u2019являться відео', emptyText: 'Я саме готую ці роботи для сайту. Поки що їх можна подивитися в Instagram.', showreel: 'Шоурил', social: 'Reels і Shorts', backstage: 'Бекстейджі', event: 'Івенти', wedding: 'Весілля', commercial: 'Реклама', youtube: 'Подкасти та інтерв\u2019ю', ai: 'AI-відео', business: 'Просування бізнесу',
     rShoot: 'Зйомка', rEdit: 'Монтаж', rColor: 'Колір'
   });
   Object.assign(T.de, {
@@ -403,7 +415,7 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
     aboutText2: 'Ich stecke Herzblut in meine Arbeit und fange Atmosphäre, Emotionen und Ihre Vision so ein, dass jedes Video lebendig wirkt.',
     aboutText3: 'Ich drehe und schneide Werbung, Konzerte, Events, Interviews und Podcasts, Backstage-Videos und Social-Media-Content. Ich setze Ihre Idee von der ersten Skizze bis zum fertigen Video um – mit moderner Technik, neuen Technologien und künstlicher Intelligenz.',
     aboutText4: 'Unten finden Sie Beispiele meiner Arbeit.',
-    all: 'Alle', showreel: 'Showreel', social: 'Social Media', backstage: 'Backstage', event: 'Events', wedding: 'Hochzeit', commercial: 'Werbung', youtube: 'YouTube-Folgen', ai: 'KI-Video', business: 'Business-Marketing',
+    concert: 'Konzerte', soon: 'bald', emptyTitle: 'Hier kommen bald Videos', emptyText: 'Ich bereite diese Arbeiten gerade für die Website vor. Bis dahin finden Sie sie auf Instagram.', showreel: 'Showreel', social: 'Reels & Shorts', backstage: 'Backstage', event: 'Events', wedding: 'Hochzeit', commercial: 'Werbung', youtube: 'Podcasts & Interviews', ai: 'KI-Video', business: 'Business-Marketing',
     rShoot: 'Dreh', rEdit: 'Schnitt', rColor: 'Color'
   });
   Object.assign(T.en, {
@@ -414,11 +426,12 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
     aboutText2: 'I love putting my heart into my work: capturing the atmosphere, the emotion and your vision so that every video feels alive.',
     aboutText3: 'I shoot and edit commercials, concerts, events, interviews and podcasts, backstage videos and social media content. I take your idea from the first concept to the finished video, using modern equipment, new technology and artificial intelligence.',
     aboutText4: 'Below are examples of my work.',
-    all: 'All', showreel: 'Showreel', social: 'Social media', backstage: 'Backstage', event: 'Events', wedding: 'Wedding', commercial: 'Commercial', youtube: 'YouTube episodes', ai: 'AI video', business: 'Business promotion',
+    concert: 'Concerts', soon: 'soon', emptyTitle: 'Videos coming soon', emptyText: 'I am preparing these projects for the site. Meanwhile you can watch them on Instagram.', showreel: 'Showreel', social: 'Reels & Shorts', backstage: 'Backstage', event: 'Events', wedding: 'Wedding', commercial: 'Commercials', youtube: 'Podcasts & interviews', ai: 'AI video', business: 'Business promotion',
     rShoot: 'Shoot', rEdit: 'Edit', rColor: 'Color'
   });
 
   var GRAD = {
+    concert:    'linear-gradient(135deg,#120608 0%,#5a0d12 50%,#d91f28 100%)',
     showreel:   'linear-gradient(135deg,#0f3b46 0%,#1d6670 45%,#e08a3c 100%)',
     wedding:    'linear-gradient(160deg,#e9c9b4 0%,#b77b67 55%,#4a2f35 100%)',
     commercial: 'linear-gradient(140deg,#1b1f3a 0%,#3d5a80 50%,#ee9a4d 100%)',
@@ -441,20 +454,26 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
     { cat: 'event', url: yt('Tle2x2cvtEg'), t: { uk: 'Відео з заходу', de: 'Eventvideo', en: 'Event video' } },
     { cat: 'ai', feat: true, url: yt('sHQ80dFHR1E'), t: { uk: 'AI-відео', de: 'KI-Video', en: 'AI video' } }
   ];
-  var CATS = ['all','social','backstage','event','wedding','commercial','youtube','ai','business'];
-  var filter = 'all';
+  var CATS = ['concert','social','event','commercial','youtube','ai','backstage'];
+  function countOf(c) { return WORKS.filter(function (w) { return w.cat === c; }).length; }
+  var filter = CATS.filter(function (c) { return countOf(c) > 0; })[0] || CATS[0];
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]; }); }
 
   function renderWorks() {
     var f = document.getElementById('filters');
-    f.innerHTML = CATS.filter(function (c) { return c === 'all' || WORKS.some(function (w) { return w.cat === c; }); }).map(function (c) {
-      return '<button type="button" id="f-' + c + '" data-cat="' + c + '" aria-pressed="' + (c === filter) + '">' + esc(T[lang][c]) + '</button>';
+    f.setAttribute('role', 'tablist');
+    f.innerHTML = CATS.map(function (c) {
+      var n = countOf(c);
+      return '<button type="button" role="tab" id="f-' + c + '" data-cat="' + c + '" aria-selected="' + (c === filter) + '">' + esc(T[lang][c]) +
+        (n ? '<span class="n">' + n + '</span>' : '<span class="soon">' + esc(T[lang].soon) + '</span>') + '</button>';
     }).join('');
     f.querySelectorAll('button').forEach(function (b) {
       b.addEventListener('click', function () { filter = b.dataset.cat; renderWorks(); });
     });
-    var list = WORKS.filter(function (w) { return filter === 'all' || w.cat === filter || w.cat === 'showreel'; });
+    var act = f.querySelector('[aria-selected="true"]');
+    if (act) f.scrollLeft = Math.max(0, act.offsetLeft - f.offsetLeft - 24);
+    var list = WORKS.filter(function (w) { return w.cat === filter; });
     document.getElementById('works').innerHTML = list.map(function (w) {
       var tag = w.url ? 'a' : 'div';
       var vid = w.url ? (w.url.match(/[?&]v=([\w-]{11})/) || [])[1] : null;
@@ -462,15 +481,18 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
       return '<' + tag + ' class="work' + (w.feat ? ' feat' : '') + '"' + attrs + '>' +
         '<div class="cover" style="background:' + GRAD[w.cat] + '">' +
           (vid ? '<img class="thumb" src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">' : '<i class="bars" style="top:0"></i><i class="bars" style="bottom:0"></i>') +
-          '<span class="cat">' + esc(T[lang][w.cat]) + '</span>' +
           (w.url ? '' : '<span class="ex">' + esc(T[lang].example) + '</span>') +
           '<span class="play"><span><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></span>' +
           (w.dur ? '<span class="dur">' + w.dur + '</span>' : '') +
         '</div>' +
         '<h3>' + esc(w.t[lang]) + '</h3>' +
-        (w.year ? '<p class="meta2">' + w.year + (w.roles ? ' · ' + w.roles.map(function (r) { return esc(T[lang][r]); }).join(', ') : '') + '</p>' : '<p class="meta2">' + esc(T[lang][w.cat]) + '</p>') +
+        (w.year ? '<p class="meta2">' + w.year + (w.roles ? ' · ' + w.roles.map(function (r) { return esc(T[lang][r]); }).join(', ') : '') + '</p>' : '') +
       '</' + tag + '>';
     }).join('');
+    if (!list.length) {
+      document.getElementById('works').innerHTML = '<div class="empty"><strong>' + esc(T[lang].emptyTitle) + '</strong><p>' + esc(T[lang].emptyText) +
+        '</p><a href="https://instagram.com/ruslan_martov" target="_blank" rel="noopener">@ruslan_martov \u2197</a></div>';
+    }
   }
 
   function route() {
