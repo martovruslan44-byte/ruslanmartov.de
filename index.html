@@ -5,43 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ruslan Martov — Videograf & Cutter in NRW</title>
 <meta name="description" content="Ruslan Martov – Videograf und Cutter in NRW. Werbung, Events, Hochzeiten, Backstage, YouTube-Formate, KI-Videos. Відеограф і режисер монтажу в Німеччині.">
-<meta name="theme-color" content="#0d181c">
+<meta name="theme-color" content="#0a0a0b">
 <link rel="canonical" href="https://ruslanmartov.de/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ruslan Martov — Videograf & Cutter">
 <meta property="og:description" content="Videoproduktion und Schnitt in NRW. Відеозйомка та монтаж.">
 <meta property="og:url" content="https://ruslanmartov.de/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d181c'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial Black,Arial' font-weight='900' font-size='30' fill='%23e9f0f1'%3ER%3Ctspan fill='%23ee9a4d'%3EM%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0b'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial Black,Arial' font-weight='900' font-size='30' fill='%23e9f0f1'%3ER%3Ctspan fill='%23d91f28'%3EM%3C/tspan%3E%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: one narrow column, a viewfinder frame around the monogram, then contacts and a QR panel. Teal-and-orange grade. */
+/* Layout: one narrow column, a viewfinder frame around the monogram, then contacts and a QR panel. Black and red, single dark look. */
 :root {
-  --bg: #0d181c;
-  --surface: #13232a;
-  --line: #24404a;
-  --fg: #e9f0f1;
-  --muted: #8fa6ac;
-  --accent: #ee9a4d;
-  --accent-ink: #1a0f05;
+  --bg: #0a0a0b;
+  --surface: #151517;
+  --line: #2b2b2f;
+  --fg: #f3f3f3;
+  --muted: #9c9ca3;
+  --accent: #d91f28;
+  --accent-ink: #ffffff;
   --qr-bg: #ffffff;
   --font-display: "Unbounded", "Arial Black", system-ui, sans-serif;
   --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   color-scheme: dark;
-}
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    --bg: #edf2f3; --surface: #ffffff; --line: #cfdcdf; --fg: #10232a;
-    --muted: #55707a; --accent: #b4521a; --accent-ink: #ffffff; --qr-bg: #ffffff;
-    color-scheme: light;
-  }
-}
-:root[data-theme="light"] {
-  --bg: #edf2f3; --surface: #ffffff; --line: #cfdcdf; --fg: #10232a;
-  --muted: #55707a; --accent: #b4521a; --accent-ink: #ffffff; --qr-bg: #ffffff;
-  color-scheme: light;
 }
 
 * { box-sizing: border-box; }
@@ -311,7 +299,7 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
     box.innerHTML = '';
     if (typeof QRCode === 'undefined') { box.textContent = 'QR'; return; }
     new QRCode(box, { text: mode === 'contact' ? VCARD : CARD_URL, width: 400, height: 400,
-      colorDark: '#0d181c', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
+      colorDark: '#0a0a0b', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
   }
 
   document.querySelectorAll('.qr-tabs button').forEach(function (b) {
