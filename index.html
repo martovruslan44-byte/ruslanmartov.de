@@ -12,9 +12,7 @@
 <meta property="og:description" content="Videoproduktion und Schnitt in NRW. Відеозйомка та монтаж.">
 <meta property="og:url" content="https://ruslanmartov.de/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0b'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial Black,Arial' font-weight='900' font-size='30' fill='%23e9f0f1'%3ER%3Ctspan fill='%23d91f28'%3EM%3C/tspan%3E%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* Layout: one narrow column, a viewfinder frame around the monogram, then contacts and a QR panel. Black and red, single dark look. */
 :root {
@@ -124,6 +122,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .qr-hint { margin: 0; color: var(--muted); font-size: 14px; text-align: center; max-width: 32ch; }
 
 footer { text-align: center; font-family: var(--font-mono); font-size: 11px; color: var(--muted); letter-spacing: .08em; }
+footer .legal { display: block; margin-top: 12px; letter-spacing: .04em; }
+footer .legal a { color: var(--muted); text-underline-offset: 3px; }
+footer .legal a:hover { color: var(--fg); }
 
 /* Navigation between card and portfolio */
 .nav { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 4px; }
@@ -354,7 +355,7 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
   <footer>RUSLAN MARTOV · VIDEO · NRW</footer>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="js/qrcode.min.js"></script>
 <script>
 (function () {
   var CARD_URL = 'https://ruslanmartov.de';
