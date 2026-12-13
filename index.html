@@ -129,6 +129,11 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
 .about { display: flex; flex-direction: column; gap: 12px; }
 .about h2 { font-family: var(--font-display); font-weight: 500; font-size: 24px; margin: 0; letter-spacing: -.01em; }
 .about p { margin: 0; color: var(--muted); }
+.brands { display: flex; flex-direction: column; gap: 10px; padding-block: 6px; }
+.brands-lbl { font: 600 11px/1 var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.brands ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.brands li { font: 700 14px/1 var(--font-body); color: var(--fg); border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 10px 12px; letter-spacing: .02em; }
+.brands li.more { background: none; border-color: transparent; color: var(--muted); font-weight: 500; padding-inline: 4px; }
 .about .about-lead { color: var(--fg); font-weight: 600; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; }
 .filters button { font: 600 13px/1 var(--font-body); color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 9px 13px; cursor: pointer; }
@@ -262,6 +267,12 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
     <div class="about">
       <h2 data-i18n="aboutTitle">Про мене</h2>
       <p data-i18n="aboutText"></p>
+      <div class="brands">
+        <span class="brands-lbl" data-i18n="brandsTitle">Серед клієнтів</span>
+        <ul>
+          <li>NVIDIA</li><li>Samsung</li><li>OKKO</li><li data-i18n="brandCBA">Фонд «Повернись живим»</li><li class="more" data-i18n="brandsMore">та інші</li>
+        </ul>
+      </div>
       <p data-i18n="aboutText2"></p>
       <p data-i18n="aboutText3"></p>
       <p class="about-lead" data-i18n="aboutText4"></p>
@@ -377,6 +388,7 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
     navCard: 'Візитка', navPortfolio: 'Портфоліо', aboutTitle: 'Про мене', cta: "Зв'язатися зі мною", example: 'Приклад',
     demoNote: 'Це демо: роботи нижче лише приклади. Надішліть посилання на свої відео й кадри, і я заміню їх справжніми.',
     aboutText: 'Я відеограф і режисер монтажу в Німеччині з досвідом понад 5 років. Працював з великими брендами — і в команді, і самостійно.',
+    brandsTitle: 'Серед клієнтів', brandCBA: 'Фонд «Повернись живим»', brandsMore: 'та інші',
     aboutText2: 'Обожнюю вкладати душу у свою творчість: передавати атмосферу, емоції та ваше бачення так, щоб кожен ролик був живим.',
     aboutText3: 'Знімаю та монтую рекламу, концерти, заходи, інтерв\u2019ю й подкасти, бекстейджі та контент для соцмереж. Реалізую ваш задум від ідеї до готового відео, використовуючи сучасну техніку, нові технології та штучний інтелект.',
     aboutText4: 'Нижче — приклади моїх робіт.',
@@ -387,6 +399,7 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
     navCard: 'Visitenkarte', navPortfolio: 'Portfolio', aboutTitle: 'Über mich', cta: 'Kontakt aufnehmen', example: 'Beispiel',
     demoNote: 'Demo: Die Arbeiten unten sind nur Beispiele.',
     aboutText: 'Ich bin Videograf und Cutter in Deutschland mit über 5 Jahren Erfahrung. Ich habe mit großen Marken gearbeitet – im Team ebenso wie eigenständig.',
+    brandsTitle: 'Kunden u. a.', brandCBA: 'Stiftung „Come Back Alive“', brandsMore: 'und weitere',
     aboutText2: 'Ich stecke Herzblut in meine Arbeit und fange Atmosphäre, Emotionen und Ihre Vision so ein, dass jedes Video lebendig wirkt.',
     aboutText3: 'Ich drehe und schneide Werbung, Konzerte, Events, Interviews und Podcasts, Backstage-Videos und Social-Media-Content. Ich setze Ihre Idee von der ersten Skizze bis zum fertigen Video um – mit moderner Technik, neuen Technologien und künstlicher Intelligenz.',
     aboutText4: 'Unten finden Sie Beispiele meiner Arbeit.',
@@ -397,6 +410,7 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
     navCard: 'Card', navPortfolio: 'Portfolio', aboutTitle: 'About', cta: 'Get in touch', example: 'Example',
     demoNote: 'Demo: the works below are only examples.',
     aboutText: 'I am a videographer and video editor based in Germany with more than 5 years of experience. I have worked with major brands, both as part of a team and on my own.',
+    brandsTitle: 'Clients include', brandCBA: 'Come Back Alive Foundation', brandsMore: 'and more',
     aboutText2: 'I love putting my heart into my work: capturing the atmosphere, the emotion and your vision so that every video feels alive.',
     aboutText3: 'I shoot and edit commercials, concerts, events, interviews and podcasts, backstage videos and social media content. I take your idea from the first concept to the finished video, using modern equipment, new technology and artificial intelligence.',
     aboutText4: 'Below are examples of my work.',
