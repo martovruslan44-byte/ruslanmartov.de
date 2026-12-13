@@ -179,6 +179,11 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
 .player-frame { position: relative; aspect-ratio: 16 / 9; width: 100%; background: #000; border-radius: 12px; overflow: hidden; }
 .player-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
+/* Vertical videos (Reels / Shorts) */
+.work.v .cover { aspect-ratio: 9 / 16; }
+.player.v .player-box { width: min(420px, 100%, calc((100dvh - 120px) * 9 / 16)); }
+.player.v .player-frame { aspect-ratio: 9 / 16; }
+
 /* Desktop layout */
 @media (min-width: 900px) {
   body { padding-block: 32px 56px; }
@@ -201,6 +206,7 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
   .about h2 { font-size: 30px; }
   .grid { grid-template-columns: repeat(3, 1fr); gap: 28px 22px; }
   .work.feat { grid-column: auto; }
+  .grid.vgrid { grid-template-columns: repeat(4, 1fr); }
   .work.feat h3 { font-family: var(--font-body); font-weight: 700; font-size: 15px; }
   .work.feat .cover .play span { width: 44px; height: 44px; }
   #view-portfolio .cta { max-width: 380px; }
@@ -444,6 +450,7 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
   };
   function yt(id) { return 'https://www.youtube.com/watch?v=' + id; }
   var WORKS = [
+    { cat: 'concert', v: true, url: yt('erPFAZ7xN8Y'), t: { uk: 'Відео з концерту', de: 'Konzertvideo', en: 'Concert video' } },
     { cat: 'commercial', url: yt('Npnd8ABefqA'), t: { uk: 'Рекламний ролик для бізнесу', de: 'Werbespot für ein Unternehmen', en: 'Business commercial' } },
     { cat: 'commercial', url: yt('vVZfKqmc66k'), t: { uk: 'Рекламний ролик для бізнесу', de: 'Werbespot für ein Unternehmen', en: 'Business commercial' } },
     { cat: 'youtube', url: yt('swxGey1G864'), t: { uk: 'Інтерв’ю / подкаст', de: 'Interview / Podcast', en: 'Interview / podcast' } },
@@ -474,11 +481,12 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
     var act = f.querySelector('[aria-selected="true"]');
     if (act) f.scrollLeft = Math.max(0, act.offsetLeft - f.offsetLeft - 24);
     var list = WORKS.filter(function (w) { return w.cat === filter; });
+    document.getElementById('works').classList.toggle('vgrid', list.length > 0 && list.every(function (w) { return w.v; }));
     document.getElementById('works').innerHTML = list.map(function (w) {
       var tag = w.url ? 'a' : 'div';
       var vid = w.url ? (w.url.match(/[?&]v=([\w-]{11})/) || [])[1] : null;
-      var attrs = w.url ? ' href="' + esc(w.url) + '" target="_blank" rel="noopener"' + (vid ? ' data-vid="' + vid + '"' : '') : '';
-      return '<' + tag + ' class="work' + (w.feat ? ' feat' : '') + '"' + attrs + '>' +
+      var attrs = w.url ? ' href="' + esc(w.url) + '" target="_blank" rel="noopener"' + (vid ? ' data-vid="' + vid + '"' : '') + (w.v ? ' data-v="1"' : '') : '';
+      return '<' + tag + ' class="work' + (w.feat && !w.v ? ' feat' : '') + (w.v ? ' v' : '') + '"' + attrs + '>' +
         '<div class="cover" style="background:' + GRAD[w.cat] + '">' +
           (vid ? '<img class="thumb" src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">' : '<i class="bars" style="top:0"></i><i class="bars" style="bottom:0"></i>') +
           (w.url ? '' : '<span class="ex">' + esc(T[lang].example) + '</span>') +
@@ -509,7 +517,8 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
   route();
 
   var player = document.getElementById('player'), frame = document.getElementById('player-frame'), lastFocus = null;
-  function openPlayer(id) {
+  function openPlayer(id, vertical) {
+    player.classList.toggle('v', !!vertical);
     lastFocus = document.activeElement;
     frame.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="YouTube video"></iframe>';
     player.hidden = false;
@@ -523,7 +532,7 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
   document.getElementById('works').addEventListener('click', function (e) {
     var a = e.target.closest('a[data-vid]');
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    e.preventDefault(); openPlayer(a.dataset.vid);
+    e.preventDefault(); openPlayer(a.dataset.vid, a.dataset.v === '1');
   });
   document.getElementById('player-close').addEventListener('click', closePlayer);
   player.addEventListener('click', function (e) { if (e.target === player) closePlayer(); });
