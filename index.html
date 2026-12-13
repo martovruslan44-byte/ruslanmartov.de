@@ -189,6 +189,9 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
 .grid > .mix.stack { grid-template-columns: minmax(0, 1fr); }
 .mix.stack .mix-v, .mix.stack .mix-h { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
+/* Tabs with only horizontal videos: bigger cards */
+.grid.hgrid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+
 /* Desktop layout */
 @media (min-width: 900px) {
   body { padding-block: 32px 56px; }
@@ -212,6 +215,7 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
   .grid { grid-template-columns: repeat(3, 1fr); gap: 28px 22px; }
   .work.feat { grid-column: auto; }
   .grid.vgrid { grid-template-columns: repeat(4, 1fr); }
+  .grid.hgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
   .grid > .mix, .grid > .mix.stack { grid-template-columns: minmax(0, var(--lw, 24%)) minmax(0, 1fr); gap: 22px; }
   .mix-v, .mix-h { gap: 22px; }
   .mix-v, .mix.stack .mix-v { grid-template-columns: repeat(var(--nv, 1), minmax(0, 1fr)); }
@@ -509,6 +513,7 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
     if (act) f.scrollLeft = Math.max(0, act.offsetLeft - f.offsetLeft - 24);
     var list = WORKS.filter(function (w) { return w.cat === filter; });
     document.getElementById('works').classList.toggle('vgrid', list.length > 0 && list.every(function (w) { return w.v; }));
+    document.getElementById('works').classList.toggle('hgrid', list.length > 0 && list.every(function (w) { return !w.v; }));
     function card(w) {
       var tag = w.url ? 'a' : 'div';
       var vid = w.url ? (w.url.match(/[?&]v=([\w-]{11})/) || [])[1] : null;
