@@ -278,8 +278,13 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
   <div class="contacts">
     <div class="row">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></div>
-      <div class="txt"><span class="lbl" data-i18n="phone">Телефон</span><a class="val" href="tel:+491706664562">+49 170 6664562</a></div>
+      <div class="txt"><span class="lbl" data-i18n="phoneDE">Телефон (Німеччина)</span><a class="val" href="tel:+491706664562">+49 170 6664562</a></div>
       <button type="button" class="copy" id="copy-phone" data-copy="+491706664562" data-i18n="copy">Копіювати</button>
+    </div>
+    <div class="row">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></div>
+      <div class="txt"><span class="lbl" data-i18n="phoneUA">Телефон (Україна)</span><a class="val" href="tel:+380966601069">+380 96 660 10 69</a></div>
+      <button type="button" class="copy" id="copy-phone-ua" data-copy="+380966601069" data-i18n="copy">Копіювати</button>
     </div>
     <div class="row">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></div>
@@ -344,6 +349,7 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
     'N:Martov;Ruslan;;;', 'FN:Ruslan Martov',
     'TITLE:Videographer & Video Editor',
     'TEL;TYPE=CELL:+491706664562',
+    'TEL;TYPE=CELL:+380966601069',
     'EMAIL:martovruslan44@gmail.com',
     'URL:https://instagram.com/ruslan_martov',
     'ADR;TYPE=WORK:;;;;NRW;;Germany',
@@ -352,15 +358,15 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
 
   var T = {
     uk: { name: 'Руслан Мартов', role: 'Відеограф і режисер монтажу', place: 'Північний Рейн-Вестфалія (NRW), Німеччина',
-          phone: 'Телефон', save: 'Зберегти контакт', open: 'Відкрити', copy: 'Копіювати', copied: 'Скопійовано', tabContact: 'Зберегти контакт', tabLink: 'Посилання на візитку',
+          phone: 'Телефон', phoneDE: 'Телефон (Німеччина)', phoneUA: 'Телефон (Україна)', save: 'Зберегти контакт', open: 'Відкрити', copy: 'Копіювати', copied: 'Скопійовано', tabContact: 'Зберегти контакт', tabLink: 'Посилання на візитку',
           hintContact: 'Наведіть камеру телефону на код, і контакт одразу додасться в телефонну книгу.',
           hintLink: 'Покажіть цей код, щоб людина відкрила візитку у себе на телефоні.' },
     de: { name: 'Ruslan Martov', role: 'Videograf & Cutter', place: 'Nordrhein-Westfalen (NRW), Deutschland',
-          phone: 'Telefon', save: 'Kontakt speichern', open: 'Öffnen', copy: 'Kopieren', copied: 'Kopiert', tabContact: 'Kontakt speichern', tabLink: 'Link zur Visitenkarte',
+          phone: 'Telefon', phoneDE: 'Telefon (Deutschland)', phoneUA: 'Telefon (Ukraine)', save: 'Kontakt speichern', open: 'Öffnen', copy: 'Kopieren', copied: 'Kopiert', tabContact: 'Kontakt speichern', tabLink: 'Link zur Visitenkarte',
           hintContact: 'Code mit der Handykamera scannen, und der Kontakt wird direkt gespeichert.',
           hintLink: 'Code zeigen, damit die Visitenkarte auf dem eigenen Handy aufgeht.' },
     en: { name: 'Ruslan Martov', role: 'Videographer & Video Editor', place: 'North Rhine-Westphalia (NRW), Germany',
-          phone: 'Phone', save: 'Save contact', open: 'Open', copy: 'Copy', copied: 'Copied', tabContact: 'Save contact', tabLink: 'Link to this card',
+          phone: 'Phone', phoneDE: 'Phone (Germany)', phoneUA: 'Phone (Ukraine)', save: 'Save contact', open: 'Open', copy: 'Copy', copied: 'Copied', tabContact: 'Save contact', tabLink: 'Link to this card',
           hintContact: 'Point your phone camera at the code to add the contact straight to your phone.',
           hintLink: 'Show this code so others can open the card on their own phone.' }
   };
