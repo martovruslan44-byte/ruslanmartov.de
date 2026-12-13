@@ -19,7 +19,7 @@
 /* Layout: one narrow column, a viewfinder frame around the monogram, then contacts and a QR panel. Black and red, single dark look. */
 :root {
   --bg: #0a0a0b;
-  --surface: #151517;
+  --surface: rgba(21, 21, 23, .82);
   --line: #2b2b2f;
   --fg: #f3f3f3;
   --muted: #9c9ca3;
@@ -47,7 +47,12 @@ body {
   padding-right: max(16px, env(safe-area-inset-right, 0px));
   padding-block: max(20px, env(safe-area-inset-top, 0px)) max(40px, env(safe-area-inset-bottom, 0px));
 }
-.wrap { max-width: 440px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+/* Full-page background video, fixed behind everything */
+.page-bg { position: fixed; inset: 0; z-index: 0; background: #000 url("media/bg-poster.jpg") center / cover no-repeat; pointer-events: none; }
+.page-bg video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.page-shade { position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(10, 10, 11, .78) 0%, rgba(10, 10, 11, .66) 40%, rgba(10, 10, 11, .86) 100%); }
+.wrap { position: relative; z-index: 1; max-width: 440px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
 
 .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .tc { font-family: var(--font-mono); font-size: 12px; color: var(--muted); letter-spacing: .06em; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 8px; }
@@ -74,9 +79,6 @@ body {
 .finder .cross::after { top: 6px; left: 0; height: 2px; width: 14px; }
 .finder .meta { position: absolute; z-index: 2; font-family: var(--font-mono); font-size: 11px; color: rgba(243, 243, 243, .72); letter-spacing: .08em; text-shadow: 0 1px 2px rgba(0, 0, 0, .6); }
 .finder::before, .finder::after, .finder .c3, .finder .c4, .finder .cross { z-index: 2; }
-.finder-bg { position: absolute; inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); object-fit: cover; border-radius: 4px; background: #000; z-index: 0; }
-.finder-shade { position: absolute; inset: 8px; border-radius: 4px; z-index: 1;
-  background: radial-gradient(ellipse at center, rgba(10, 10, 11, .35) 0%, rgba(10, 10, 11, .7) 100%); }
 .finder .tl { top: 10px; left: 38px; }
 .finder .tr { top: 10px; right: 38px; }
 .finder .bl { bottom: 10px; left: 38px; }
@@ -235,6 +237,10 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
 </head>
 <body>
 
+<div class="page-bg" aria-hidden="true">
+  <video id="bgv" muted autoplay playsinline webkit-playsinline loop preload="none" disablepictureinpicture poster="media/bg-poster.jpg"></video>
+  <i class="page-shade"></i>
+</div>
 <div class="wrap">
   <div class="topbar">
     <div class="tc" aria-hidden="true"><span class="dot"></span><span id="tc">00:00:00:00</span></div>
@@ -252,8 +258,6 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
 
   <div id="view-card" class="view">
   <div class="finder" aria-hidden="true">
-    <video class="finder-bg" id="bgv" muted autoplay playsinline webkit-playsinline loop preload="none" disablepictureinpicture poster="media/bg-poster.jpg"></video>
-    <i class="finder-shade"></i>
     <i class="c3"></i><i class="c4"></i><i class="cross"></i>
     <span class="meta tl">4K · 25P</span>
     <span class="meta tr">ISO 800</span>
@@ -578,10 +582,9 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
   })();
   function syncBg() {
     if (!bgv || !bgv.src) return;
-    if (document.getElementById('view-card').hidden || document.hidden) bgv.pause();
+    if (document.hidden) bgv.pause();
     else { var pr = bgv.play(); if (pr && pr.catch) pr.catch(function () {}); }
   }
-  window.addEventListener('hashchange', syncBg);
   document.addEventListener('visibilitychange', syncBg);
 
   var player = document.getElementById('player'), frame = document.getElementById('player-frame'), lastFocus = null;
