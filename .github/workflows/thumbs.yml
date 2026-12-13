@@ -1,0 +1,32 @@
+name: Video covers
+
+# Downloads YouTube covers into media/thumbs so visitors' browsers never contact YouTube until they press play.
+on:
+  push:
+    branches: [main]
+    paths: [index.html, .github/workflows/thumbs.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  thumbs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download missing covers
+        run: |
+          mkdir -p media/thumbs
+          for id in $(grep -oE "yt\('[A-Za-z0-9_-]{11}'\)" index.html | cut -c5-15 | sort -u); do
+            f="media/thumbs/$id.jpg"
+            [ -s "$f" ] && continue
+            curl -fsSL "https://i.ytimg.com/vi/$id/hqdefault.jpg" -o "$f" || rm -f "$f"
+          done
+          ls media/thumbs
+      - name: Commit
+        run: |
+          git add media/thumbs
+          git diff --cached --quiet && exit 0
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Update video covers"
+          git push

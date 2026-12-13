@@ -581,7 +581,7 @@ footer .legal a:hover { color: var(--fg); }
       var attrs = w.url ? ' href="' + esc(w.url) + '" target="_blank" rel="noopener"' + (vid ? ' data-vid="' + vid + '"' : '') + (w.v ? ' data-v="1"' : '') + ' aria-label="' + esc(w.d ? (w.d[lang] || w.d.uk) : T[lang][w.cat]) + '"' : '';
       return '<' + tag + ' class="work' + (w.feat && !w.v ? ' feat' : '') + (w.v ? ' v' : '') + '"' + attrs + '>' +
         '<div class="cover" style="background:' + GRAD[w.cat] + '">' +
-          (vid ? '<img class="thumb" src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">' : '<i class="bars" style="top:0"></i><i class="bars" style="bottom:0"></i>') +
+          (vid ? '<img class="thumb" src="media/thumbs/' + vid + '.jpg" alt="" loading="lazy" onerror="this.remove()">' : '<i class="bars" style="top:0"></i><i class="bars" style="bottom:0"></i>') +
           (w.url ? '' : '<span class="ex">' + esc(T[lang].example) + '</span>') +
           '<span class="play"><span><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></span>' +
           (w.dur ? '<span class="dur">' + w.dur + '</span>' : '') +
