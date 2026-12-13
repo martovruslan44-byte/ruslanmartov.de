@@ -252,7 +252,7 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
 
   <div id="view-card" class="view">
   <div class="finder" aria-hidden="true">
-    <video class="finder-bg" id="bgv" muted playsinline loop preload="none" poster="media/bg-poster.jpg"></video>
+    <video class="finder-bg" id="bgv" muted autoplay playsinline webkit-playsinline loop preload="none" disablepictureinpicture poster="media/bg-poster.jpg"></video>
     <i class="finder-shade"></i>
     <i class="c3"></i><i class="c4"></i><i class="cross"></i>
     <span class="meta tl">4K · 25P</span>
@@ -563,11 +563,17 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
   var bgv = document.getElementById('bgv');
   (function () {
     var c = navigator.connection || {};
-    var slow = c.saveData || /2g|3g/.test(c.effectiveType || '');
+    var slow = c.saveData || /(^|-)2g$/.test(c.effectiveType || '');
     var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (slow || still || !bgv) { bgv = null; return; }
     var src = matchMedia('(max-width: 600px)').matches ? 'media/bg-mobile.mp4' : 'media/bg.mp4';
-    function go() { bgv.src = src; syncBg(); }
+    function go() {
+      bgv.muted = true; bgv.defaultMuted = true; bgv.setAttribute('muted', '');
+      bgv.src = src; bgv.load(); syncBg();
+    }
+    // Some phones (e.g. iPhone in Low Power Mode) block autoplay until the first touch.
+    function kick() { syncBg(); }
+    ['touchstart', 'pointerdown', 'scroll'].forEach(function (ev) { window.addEventListener(ev, kick, { once: true, passive: true }); });
     if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
   })();
   function syncBg() {
