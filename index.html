@@ -126,7 +126,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 footer { text-align: center; font-family: var(--font-mono); font-size: 11px; color: var(--muted); letter-spacing: .08em; }
 
 /* Navigation between card and portfolio */
-.nav { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 4px; }
+.nav { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 4px; }
 .nav a { text-align: center; text-decoration: none; font: 600 14px/1.2 var(--font-body); color: var(--muted); padding: 11px 8px; border-radius: 10px; }
 .nav a[aria-current="page"] { background: var(--accent); color: var(--accent-ink); }
 .view { display: flex; flex-direction: column; gap: 22px; }
@@ -141,7 +141,8 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
 .brands ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .brands li { font: 700 14px/1 var(--font-body); color: var(--fg); border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 10px 12px; letter-spacing: .02em; }
 .brands li.more { background: none; border-color: transparent; color: var(--muted); font-weight: 500; padding-inline: 4px; }
-.about .about-lead { color: var(--fg); font-weight: 600; }
+.about-link { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; text-decoration: none; font: 700 15px/1 var(--font-body); color: var(--accent-ink); background: var(--accent); border-radius: 12px; padding: 13px 18px; }
+.about-link:hover { filter: brightness(1.1); }
 .filters { display: flex; gap: 4px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
   overscroll-behavior-x: contain; touch-action: pan-x; -webkit-overflow-scrolling: touch;
   background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 4px; }
@@ -261,6 +262,7 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
   <nav class="nav" aria-label="Sections">
     <a href="#card" id="nav-card" data-i18n="navCard" aria-current="page">Візитка</a>
     <a href="#portfolio" id="nav-portfolio" data-i18n="navPortfolio">Портфоліо</a>
+    <a href="#about" id="nav-about" data-i18n="aboutTitle">Про мене</a>
   </nav>
 
   <div id="view-card" class="view">
@@ -318,6 +320,15 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
 
   <div id="view-portfolio" class="view" hidden>
     <p class="demo-note" data-i18n="demoNote" hidden>Це демо-версія з прикладами.</p>
+    <div class="pf-bar">
+      <div class="filters" id="filters" role="group" aria-label="Categories"></div>
+      <div class="subs" id="subs" role="group" aria-label="Filter" hidden></div>
+    </div>
+    <div class="grid" id="works"></div>
+    <a class="cta" href="#card" data-i18n="cta">Зв'язатися зі мною</a>
+  </div>
+
+  <div id="view-about" class="view" hidden>
     <div class="about">
       <h2 data-i18n="aboutTitle">Про мене</h2>
       <p data-i18n="aboutText"></p>
@@ -329,14 +340,8 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
       </div>
       <p data-i18n="aboutText2"></p>
       <p data-i18n="aboutText3"></p>
-      <p class="about-lead" data-i18n="aboutText4"></p>
+      <a class="about-link" href="#portfolio"><span data-i18n="aboutText4">Переглянути портфоліо</span> →</a>
     </div>
-    <div class="pf-bar">
-      <div class="filters" id="filters" role="group" aria-label="Categories"></div>
-      <div class="subs" id="subs" role="group" aria-label="Filter" hidden></div>
-    </div>
-    <div class="grid" id="works"></div>
-    <a class="cta" href="#card" data-i18n="cta">Зв'язатися зі мною</a>
   </div>
 
   <div class="player" id="player" hidden role="dialog" aria-modal="true" aria-label="Video">
@@ -449,7 +454,7 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
     brandsTitle: 'Серед клієнтів', brandCBA: 'Фонд «Повернись живим»', brandsMore: 'та інші',
     aboutText2: 'Обожнюю вкладати душу у свою творчість: передавати атмосферу, емоції та ваше бачення так, щоб кожен ролик був живим.',
     aboutText3: 'Знімаю та монтую рекламу, концерти, заходи, інтерв\u2019ю й подкасти, бекстейджі та контент для соцмереж. Реалізую ваш задум від ідеї до готового відео, використовуючи сучасну техніку, нові технології та штучний інтелект.',
-    aboutText4: 'Нижче — приклади моїх робіт.',
+    aboutText4: 'Переглянути портфоліо',
     s_all: 'Усі', s_event: 'Івенти', s_concert: 'Концерти', s_backstage: 'Бекстейджі', s_expert: 'Експертні відео', s_promo: 'Промо-ролики',
     live: 'Концерти, івенти, бекстейдж', concert: 'Концерти', soon: 'скоро', emptyTitle: 'Скоро тут з\u2019являться відео', emptyText: 'Я саме готую ці роботи для сайту. Поки що їх можна подивитися в Instagram.', showreel: 'Шоурил', social: 'Social Media', backstage: 'Бекстейджі', event: 'Івенти', wedding: 'Весілля', commercial: 'Реклама', youtube: 'Подкасти та інтерв\u2019ю', ai: 'AI-відео', business: 'Просування бізнесу',
     rShoot: 'Зйомка', rEdit: 'Монтаж', rColor: 'Колір'
@@ -461,7 +466,7 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
     brandsTitle: 'Kunden u. a.', brandCBA: 'Stiftung „Come Back Alive“', brandsMore: 'und weitere',
     aboutText2: 'Ich stecke Herzblut in meine Arbeit und fange Atmosphäre, Emotionen und Ihre Vision so ein, dass jedes Video lebendig wirkt.',
     aboutText3: 'Ich drehe und schneide Werbung, Konzerte, Events, Interviews und Podcasts, Backstage-Videos und Social-Media-Content. Ich setze Ihre Idee von der ersten Skizze bis zum fertigen Video um – mit moderner Technik, neuen Technologien und künstlicher Intelligenz.',
-    aboutText4: 'Unten finden Sie Beispiele meiner Arbeit.',
+    aboutText4: 'Zum Portfolio',
     s_all: 'Alle', s_event: 'Events', s_concert: 'Konzerte', s_backstage: 'Backstage', s_expert: 'Experten-Videos', s_promo: 'Promo-Videos',
     live: 'Konzerte, Events, Backstage', concert: 'Konzerte', soon: 'bald', emptyTitle: 'Hier kommen bald Videos', emptyText: 'Ich bereite diese Arbeiten gerade für die Website vor. Bis dahin finden Sie sie auf Instagram.', showreel: 'Showreel', social: 'Social Media', backstage: 'Backstage', event: 'Events', wedding: 'Hochzeit', commercial: 'Werbung', youtube: 'Podcasts & Interviews', ai: 'KI-Video', business: 'Business-Marketing',
     rShoot: 'Dreh', rEdit: 'Schnitt', rColor: 'Color'
@@ -473,7 +478,7 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
     brandsTitle: 'Clients include', brandCBA: 'Come Back Alive Foundation', brandsMore: 'and more',
     aboutText2: 'I love putting my heart into my work: capturing the atmosphere, the emotion and your vision so that every video feels alive.',
     aboutText3: 'I shoot and edit commercials, concerts, events, interviews and podcasts, backstage videos and social media content. I take your idea from the first concept to the finished video, using modern equipment, new technology and artificial intelligence.',
-    aboutText4: 'Below are examples of my work.',
+    aboutText4: 'View portfolio',
     s_all: 'All', s_event: 'Events', s_concert: 'Concerts', s_backstage: 'Backstage', s_expert: 'Expert videos', s_promo: 'Promo videos',
     live: 'Concerts, events, backstage', concert: 'Concerts', soon: 'soon', emptyTitle: 'Videos coming soon', emptyText: 'I am preparing these projects for the site. Meanwhile you can watch them on Instagram.', showreel: 'Showreel', social: 'Social Media', backstage: 'Backstage', event: 'Events', wedding: 'Wedding', commercial: 'Commercials', youtube: 'Podcasts & interviews', ai: 'AI video', business: 'Business promotion',
     rShoot: 'Shoot', rEdit: 'Edit', rColor: 'Color'
@@ -595,11 +600,11 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
   }
 
   function route() {
-    var p = location.hash === '#portfolio';
-    document.getElementById('view-card').hidden = p;
-    document.getElementById('view-portfolio').hidden = !p;
-    document.getElementById('nav-card').setAttribute('aria-current', p ? 'false' : 'page');
-    document.getElementById('nav-portfolio').setAttribute('aria-current', p ? 'page' : 'false');
+    var v = location.hash === '#portfolio' ? 'portfolio' : location.hash === '#about' ? 'about' : 'card';
+    ['card', 'portfolio', 'about'].forEach(function (k) {
+      document.getElementById('view-' + k).hidden = k !== v;
+      document.getElementById('nav-' + k).setAttribute('aria-current', k === v ? 'page' : 'false');
+    });
   }
   window.addEventListener('hashchange', function () { route(); window.scrollTo(0, 0); });
   document.querySelectorAll('.langs button').forEach(function (b) {
