@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ruslan Martov — Videograf & Cutter in NRW</title>
+<meta name="description" content="Ruslan Martov – Videograf und Cutter in NRW. Werbung, Events, Hochzeiten, Backstage, YouTube-Formate, KI-Videos. Відеограф і режисер монтажу в Німеччині.">
+<meta name="theme-color" content="#0d181c">
+<link rel="canonical" href="https://ruslanmartov.de/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ruslan Martov — Videograf & Cutter">
+<meta property="og:description" content="Videoproduktion und Schnitt in NRW. Відеозйомка та монтаж.">
+<meta property="og:url" content="https://ruslanmartov.de/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d181c'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial Black,Arial' font-weight='900' font-size='30' fill='%23e9f0f1'%3ER%3Ctspan fill='%23ee9a4d'%3EM%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one narrow column, a viewfinder frame around the monogram, then contacts and a QR panel. Teal-and-orange grade. */
+:root {
+  --bg: #0d181c;
+  --surface: #13232a;
+  --line: #24404a;
+  --fg: #e9f0f1;
+  --muted: #8fa6ac;
+  --accent: #ee9a4d;
+  --accent-ink: #1a0f05;
+  --qr-bg: #ffffff;
+  --font-display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #edf2f3; --surface: #ffffff; --line: #cfdcdf; --fg: #10232a;
+    --muted: #55707a; --accent: #b4521a; --accent-ink: #ffffff; --qr-bg: #ffffff;
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #edf2f3; --surface: #ffffff; --line: #cfdcdf; --fg: #10232a;
+  --muted: #55707a; --accent: #b4521a; --accent-ink: #ffffff; --qr-bg: #ffffff;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: max(20px, env(safe-area-inset-top, 0px)) max(40px, env(safe-area-inset-bottom, 0px));
+}
+.wrap { max-width: 440px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.tc { font-family: var(--font-mono); font-size: 12px; color: var(--muted); letter-spacing: .06em; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 8px; }
+.tc .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.langs { display: flex; gap: 2px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+.langs button {
+  font: 600 12px/1 var(--font-body); letter-spacing: .06em; color: var(--muted);
+  background: none; border: 0; padding: 7px 10px; border-radius: 999px; cursor: pointer;
+}
+.langs button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+
+/* Viewfinder */
+.finder { position: relative; aspect-ratio: 16 / 10; max-width: 100%; display: grid; place-items: center; }
+.finder::before, .finder::after, .finder .c3, .finder .c4 {
+  content: ""; position: absolute; width: 26px; height: 26px; border-color: var(--accent); border-style: solid;
+}
+.finder::before { top: 0; left: 0; border-width: 2px 0 0 2px; }
+.finder::after { top: 0; right: 0; border-width: 2px 2px 0 0; }
+.finder .c3 { bottom: 0; left: 0; border-width: 0 0 2px 2px; }
+.finder .c4 { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+.finder .cross { position: absolute; width: 14px; height: 14px; opacity: .35; }
+.finder .cross::before, .finder .cross::after { content: ""; position: absolute; background: var(--fg); }
+.finder .cross::before { left: 6px; top: 0; width: 2px; height: 14px; }
+.finder .cross::after { top: 6px; left: 0; height: 2px; width: 14px; }
+.finder .meta { position: absolute; font-family: var(--font-mono); font-size: 11px; color: var(--muted); letter-spacing: .08em; }
+.finder .tl { top: 10px; left: 38px; }
+.finder .tr { top: 10px; right: 38px; }
+.finder .bl { bottom: 10px; left: 38px; }
+.finder .br { bottom: 10px; right: 38px; }
+.mono {
+  font-family: var(--font-display); font-weight: 700; font-size: clamp(64px, 22vw, 104px);
+  letter-spacing: -.04em; line-height: 1; color: var(--fg);
+}
+.mono span { color: var(--accent); }
+
+.who { display: flex; flex-direction: column; gap: 6px; text-align: left; }
+h1 { font-family: var(--font-display); font-weight: 500; font-size: 30px; line-height: 1.1; margin: 0; text-wrap: balance; letter-spacing: -.01em; }
+.role { font-size: 17px; font-weight: 600; margin: 0; }
+.place { color: var(--muted); margin: 0; font-size: 15px; display: flex; align-items: center; gap: 6px; }
+.place svg { width: 15px; height: 15px; flex: none; }
+
+.contacts { display: flex; flex-direction: column; gap: 10px; }
+.row {
+  display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 12px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 10px 10px 12px;
+}
+.row .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--bg); color: var(--accent); }
+.row .ic svg { width: 20px; height: 20px; }
+.row .txt { min-width: 0; display: flex; flex-direction: column; }
+.row .lbl { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.row a.val, .row .val { color: var(--fg); text-decoration: none; font-weight: 600; font-size: 16px; overflow-wrap: anywhere; user-select: text; }
+.row a.val:hover { color: var(--accent); }
+.copy {
+  font: 600 13px/1 var(--font-body); color: var(--fg); background: transparent; border: 1px solid var(--line);
+  border-radius: 10px; padding: 10px 12px; cursor: pointer; white-space: nowrap;
+}
+.copy:hover { border-color: var(--accent); }
+.copy.done { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.qr-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 14px; align-items: center; }
+.qr-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; width: 100%; background: var(--bg); border-radius: 12px; padding: 4px; }
+.qr-tabs button { font: 600 13px/1.2 var(--font-body); color: var(--muted); background: none; border: 0; border-radius: 9px; padding: 10px 8px; cursor: pointer; }
+.qr-tabs button[aria-selected="true"] { background: var(--surface); color: var(--fg); box-shadow: 0 0 0 1px var(--line); }
+#qr { background: var(--qr-bg); padding: 14px; border-radius: 12px; width: 232px; max-width: 100%; aspect-ratio: 1; display: grid; place-items: center; }
+#qr img, #qr canvas { width: 100% !important; height: auto !important; display: block; }
+.qr-hint { margin: 0; color: var(--muted); font-size: 14px; text-align: center; max-width: 32ch; }
+
+footer { text-align: center; font-family: var(--font-mono); font-size: 11px; color: var(--muted); letter-spacing: .08em; }
+
+/* Navigation between card and portfolio */
+.nav { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 4px; }
+.nav a { text-align: center; text-decoration: none; font: 600 14px/1.2 var(--font-body); color: var(--muted); padding: 11px 8px; border-radius: 10px; }
+.nav a[aria-current="page"] { background: var(--accent); color: var(--accent-ink); }
+.view { display: flex; flex-direction: column; gap: 22px; }
+
+/* Portfolio */
+.demo-note { font-size: 14px; line-height: 1.45; color: var(--fg); background: var(--surface); border: 1px dashed var(--accent); border-radius: 12px; padding: 12px 14px; margin: 0; }
+.about { display: flex; flex-direction: column; gap: 8px; }
+.about h2 { font-family: var(--font-display); font-weight: 500; font-size: 24px; margin: 0; letter-spacing: -.01em; }
+.about p { margin: 0; color: var(--muted); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.filters button { font: 600 13px/1 var(--font-body); color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 9px 13px; cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
+.work { display: flex; flex-direction: column; gap: 8px; min-width: 0; color: inherit; text-decoration: none; }
+.work.feat { grid-column: 1 / -1; }
+.cover { position: relative; aspect-ratio: 16 / 9; max-width: 100%; border-radius: 12px; overflow: hidden; color: #fff; }
+.cover .cat { position: absolute; top: 8px; left: 8px; font: 600 10px/1 var(--font-body); letter-spacing: .1em; text-transform: uppercase; background: rgba(0,0,0,.45); padding: 5px 7px; border-radius: 6px; }
+.cover .ex { position: absolute; top: 8px; right: 8px; font: 600 10px/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase; background: #fff; color: #10232a; padding: 5px 7px; border-radius: 6px; }
+.cover .dur { position: absolute; bottom: 8px; right: 8px; font: 500 11px/1 var(--font-mono); background: rgba(0,0,0,.55); padding: 4px 6px; border-radius: 5px; font-variant-numeric: tabular-nums; }
+.cover .play { position: absolute; inset: 0; display: grid; place-items: center; }
+.cover .play span { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.92); display: grid; place-items: center; }
+.cover .play svg { width: 16px; height: 16px; margin-left: 3px; fill: #10232a; }
+.work.feat .cover .play span { width: 58px; height: 58px; }
+.cover .bars { position: absolute; left: 0; right: 0; height: 9%; background: rgba(0,0,0,.55); }
+.work h3 { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.3; }
+.work.feat h3 { font-family: var(--font-display); font-weight: 500; font-size: 20px; }
+.work .meta2 { margin: 0; font-size: 12px; color: var(--muted); }
+.cta { display: block; text-align: center; text-decoration: none; background: var(--accent); color: var(--accent-ink); font: 700 16px/1 var(--font-body); padding: 16px; border-radius: 14px; }
+
+.cover .thumb { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.work[data-vid] { cursor: pointer; }
+.work[data-vid]:hover .cover .play span { transform: scale(1.08); }
+.cover .play span { transition: transform .2s ease; }
+.contacts .cta { margin-top: 4px; }
+.player { position: fixed; inset: 0; z-index: 50; background: rgba(5, 10, 12, .88); display: grid; place-items: center;
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.player-box { width: min(960px, 100%); display: flex; flex-direction: column; gap: 10px; }
+.player-close { align-self: flex-end; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; color: #10232a; font-size: 18px; cursor: pointer; }
+.player-frame { position: relative; aspect-ratio: 16 / 9; width: 100%; background: #000; border-radius: 12px; overflow: hidden; }
+.player-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="topbar">
+    <div class="tc" aria-hidden="true"><span class="dot"></span><span id="tc">00:00:00:00</span></div>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" id="lang-uk" data-lang="uk" aria-pressed="true">UA</button>
+      <button type="button" id="lang-de" data-lang="de" aria-pressed="false">DE</button>
+      <button type="button" id="lang-en" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+
+  <nav class="nav" aria-label="Sections">
+    <a href="#card" id="nav-card" data-i18n="navCard" aria-current="page">Візитка</a>
+    <a href="#portfolio" id="nav-portfolio" data-i18n="navPortfolio">Портфоліо</a>
+  </nav>
+
+  <div id="view-card" class="view">
+  <div class="finder" aria-hidden="true">
+    <i class="c3"></i><i class="c4"></i><i class="cross"></i>
+    <span class="meta tl">4K · 25P</span>
+    <span class="meta tr">ISO 800</span>
+    <span class="meta bl">f/2.8</span>
+    <span class="meta br">1/50</span>
+    <div class="mono">R<span>M</span></div>
+  </div>
+
+  <div class="who">
+    <h1 data-i18n="name">Руслан Мартов</h1>
+    <p class="role" data-i18n="role">Відеограф і режисер монтажу</p>
+    <p class="place">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+      <span data-i18n="place">Північний Рейн-Вестфалія (NRW), Німеччина</span>
+    </p>
+  </div>
+
+  <div class="contacts">
+    <div class="row">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></div>
+      <div class="txt"><span class="lbl" data-i18n="phone">Телефон</span><a class="val" href="tel:+491706664562">+49 170 6664562</a></div>
+      <button type="button" class="copy" id="copy-phone" data-copy="+491706664562" data-i18n="copy">Копіювати</button>
+    </div>
+    <div class="row">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></div>
+      <div class="txt"><span class="lbl">Email</span><a class="val" href="mailto:martovruslan44@gmail.com">martovruslan44@gmail.com</a></div>
+      <button type="button" class="copy" id="copy-email" data-copy="martovruslan44@gmail.com" data-i18n="copy">Копіювати</button>
+    </div>
+    <div class="row">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></div>
+      <div class="txt"><span class="lbl">Instagram</span><a class="val" href="https://instagram.com/ruslan_martov" target="_blank" rel="noopener">@ruslan_martov</a></div>
+      <a class="copy" id="open-insta" href="https://instagram.com/ruslan_martov" target="_blank" rel="noopener" data-i18n="open" style="text-decoration:none">Відкрити</a>
+    </div>
+    <a class="cta" href="contact.vcf" download="Ruslan-Martov.vcf" data-i18n="save">Зберегти контакт</a>
+  </div>
+
+  <section class="qr-panel" aria-labelledby="qr-title">
+    <div class="qr-tabs" role="tablist" id="qr-title">
+      <button type="button" role="tab" id="tab-contact" aria-selected="true" data-mode="contact" data-i18n="tabContact">Зберегти контакт</button>
+      <button type="button" role="tab" id="tab-link" aria-selected="false" data-mode="link" data-i18n="tabLink">Посилання на візитку</button>
+    </div>
+    <div id="qr" role="img" aria-label="QR"></div>
+    <p class="qr-hint" id="qr-hint" data-i18n="hintContact">Наведіть камеру телефону на код, і контакт одразу додасться в телефонну книгу.</p>
+  </section>
+  </div>
+
+  <div id="view-portfolio" class="view" hidden>
+    <p class="demo-note" data-i18n="demoNote" hidden>Це демо-версія з прикладами.</p>
+    <div class="about">
+      <h2 data-i18n="aboutTitle">Про мене</h2>
+      <p data-i18n="aboutText"></p>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Categories"></div>
+    <div class="grid" id="works"></div>
+    <a class="cta" href="#card" data-i18n="cta">Зв'язатися зі мною</a>
+  </div>
+
+  <div class="player" id="player" hidden role="dialog" aria-modal="true" aria-label="Video">
+    <div class="player-box">
+      <button type="button" class="player-close" id="player-close" aria-label="Close">✕</button>
+      <div class="player-frame" id="player-frame"></div>
+    </div>
+  </div>
+
+  <footer>RUSLAN MARTOV · VIDEO · NRW</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function () {
+  var CARD_URL = 'https://ruslanmartov.de';
+
+  var VCARD = [
+    'BEGIN:VCARD', 'VERSION:3.0',
+    'N:Martov;Ruslan;;;', 'FN:Ruslan Martov',
+    'TITLE:Videographer & Video Editor',
+    'TEL;TYPE=CELL:+491706664562',
+    'EMAIL:martovruslan44@gmail.com',
+    'URL:https://instagram.com/ruslan_martov',
+    'ADR;TYPE=WORK:;;;;NRW;;Germany',
+    'END:VCARD'
+  ].join('\n');
+
+  var T = {
+    uk: { name: 'Руслан Мартов', role: 'Відеограф і режисер монтажу', place: 'Північний Рейн-Вестфалія (NRW), Німеччина',
+          phone: 'Телефон', save: 'Зберегти контакт', open: 'Відкрити', copy: 'Копіювати', copied: 'Скопійовано', tabContact: 'Зберегти контакт', tabLink: 'Посилання на візитку',
+          hintContact: 'Наведіть камеру телефону на код, і контакт одразу додасться в телефонну книгу.',
+          hintLink: 'Покажіть цей код, щоб людина відкрила візитку у себе на телефоні.' },
+    de: { name: 'Ruslan Martov', role: 'Videograf & Cutter', place: 'Nordrhein-Westfalen (NRW), Deutschland',
+          phone: 'Telefon', save: 'Kontakt speichern', open: 'Öffnen', copy: 'Kopieren', copied: 'Kopiert', tabContact: 'Kontakt speichern', tabLink: 'Link zur Visitenkarte',
+          hintContact: 'Code mit der Handykamera scannen, und der Kontakt wird direkt gespeichert.',
+          hintLink: 'Code zeigen, damit die Visitenkarte auf dem eigenen Handy aufgeht.' },
+    en: { name: 'Ruslan Martov', role: 'Videographer & Video Editor', place: 'North Rhine-Westphalia (NRW), Germany',
+          phone: 'Phone', save: 'Save contact', open: 'Open', copy: 'Copy', copied: 'Copied', tabContact: 'Save contact', tabLink: 'Link to this card',
+          hintContact: 'Point your phone camera at the code to add the contact straight to your phone.',
+          hintLink: 'Show this code so others can open the card on their own phone.' }
+  };
+  var lang = 'uk', mode = 'contact';
+
+  function applyLang(l) {
+    lang = l;
+    document.documentElement.lang = l === 'uk' ? 'uk' : l;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = T[l][el.dataset.i18n]; });
+    document.querySelectorAll('.langs button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === l)); });
+    updateHint();
+    try { localStorage.setItem('card-lang', l); } catch (e) {}
+  }
+  function updateHint() {
+    document.getElementById('qr-hint').textContent = T[lang][mode === 'contact' ? 'hintContact' : 'hintLink'];
+  }
+
+  var box = document.getElementById('qr');
+  function drawQR() {
+    box.innerHTML = '';
+    if (typeof QRCode === 'undefined') { box.textContent = 'QR'; return; }
+    new QRCode(box, { text: mode === 'contact' ? VCARD : CARD_URL, width: 400, height: 400,
+      colorDark: '#0d181c', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
+  }
+
+  document.querySelectorAll('.qr-tabs button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      mode = b.dataset.mode;
+      document.querySelectorAll('.qr-tabs button').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
+      updateHint(); drawQR();
+    });
+  });
+  document.querySelectorAll('.langs button').forEach(function (b) {
+    b.addEventListener('click', function () { applyLang(b.dataset.lang); });
+  });
+
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.dataset.copy;
+      function ok() {
+        btn.textContent = T[lang].copied; btn.classList.add('done');
+        setTimeout(function () { btn.textContent = T[lang].copy; btn.classList.remove('done'); }, 1600);
+      }
+      function fallback() {
+        var val = btn.parentElement.querySelector('.val');
+        var r = document.createRange(); r.selectNodeContents(val);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      }
+      try { navigator.clipboard.writeText(text).then(ok, fallback); } catch (e) { fallback(); }
+    });
+  });
+
+  // Running timecode, 25 fps
+  var tcEl = document.getElementById('tc');
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var t0 = performance.now();
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function tick() {
+    var f = Math.floor((performance.now() - t0) / 40);
+    tcEl.textContent = pad(Math.floor(f / 90000) % 24) + ':' + pad(Math.floor(f / 1500) % 60) + ':' + pad(Math.floor(f / 25) % 60) + ':' + pad(f % 25);
+    requestAnimationFrame(tick);
+  }
+  if (!reduce) requestAnimationFrame(tick);
+
+  // ---------- Portfolio ----------
+  Object.assign(T.uk, {
+    navCard: 'Візитка', navPortfolio: 'Портфоліо', aboutTitle: 'Про мене', cta: "Зв'язатися зі мною", example: 'Приклад',
+    demoNote: 'Це демо: роботи нижче лише приклади. Надішліть посилання на свої відео й кадри, і я заміню їх справжніми.',
+    aboutText: 'Знімаю та монтую відео в NRW: від весіль і заходів до реклами, YouTube-випусків та AI-відео. Беру проєкт від ідеї до готового ролика.',
+    all: 'Усі', showreel: 'Шоурил', social: 'Соцмережі', backstage: 'Бекстейджі', event: 'Заходи', wedding: 'Весілля', commercial: 'Реклама', youtube: 'YouTube-випуски', ai: 'AI-відео', business: 'Просування бізнесу',
+    rShoot: 'Зйомка', rEdit: 'Монтаж', rColor: 'Колір'
+  });
+  Object.assign(T.de, {
+    navCard: 'Visitenkarte', navPortfolio: 'Portfolio', aboutTitle: 'Über mich', cta: 'Kontakt aufnehmen', example: 'Beispiel',
+    demoNote: 'Demo: Die Arbeiten unten sind nur Beispiele.',
+    aboutText: 'Ich drehe und schneide Videos in NRW: von Hochzeiten und Events bis zu Werbung, YouTube-Folgen und KI-Videos. Von der Idee bis zum fertigen Film.',
+    all: 'Alle', showreel: 'Showreel', social: 'Social Media', backstage: 'Backstage', event: 'Events', wedding: 'Hochzeit', commercial: 'Werbung', youtube: 'YouTube-Folgen', ai: 'KI-Video', business: 'Business-Marketing',
+    rShoot: 'Dreh', rEdit: 'Schnitt', rColor: 'Color'
+  });
+  Object.assign(T.en, {
+    navCard: 'Card', navPortfolio: 'Portfolio', aboutTitle: 'About', cta: 'Get in touch', example: 'Example',
+    demoNote: 'Demo: the works below are only examples.',
+    aboutText: 'I shoot and edit video across NRW: from weddings and events to commercials, YouTube episodes and AI video. From the first idea to the finished film.',
+    all: 'All', showreel: 'Showreel', social: 'Social media', backstage: 'Backstage', event: 'Events', wedding: 'Wedding', commercial: 'Commercial', youtube: 'YouTube episodes', ai: 'AI video', business: 'Business promotion',
+    rShoot: 'Shoot', rEdit: 'Edit', rColor: 'Color'
+  });
+
+  var GRAD = {
+    showreel:   'linear-gradient(135deg,#0f3b46 0%,#1d6670 45%,#e08a3c 100%)',
+    wedding:    'linear-gradient(160deg,#e9c9b4 0%,#b77b67 55%,#4a2f35 100%)',
+    commercial: 'linear-gradient(140deg,#1b1f3a 0%,#3d5a80 50%,#ee9a4d 100%)',
+    backstage:  'linear-gradient(120deg,#1c1c1c 0%,#4a4038 55%,#c9a36b 100%)',
+    youtube:    'linear-gradient(135deg,#3a0d12 0%,#8c1f2a 50%,#f0a06a 100%)',
+    ai:         'linear-gradient(120deg,#160f3d 0%,#4b2d9b 50%,#3fd0c9 100%)',
+    business:   'linear-gradient(145deg,#0f2a3d 0%,#1f5f8c 50%,#9fd3f0 100%)',
+    event:      'linear-gradient(150deg,#10232a 0%,#21506a 55%,#f2c14e 100%)',
+    social:     'linear-gradient(130deg,#0d3a2f 0%,#2f7d5f 50%,#d9e7a8 100%)'
+  };
+  function yt(id) { return 'https://www.youtube.com/watch?v=' + id; }
+  var WORKS = [
+    { cat: 'commercial', url: yt('Npnd8ABefqA'), t: { uk: 'Рекламний ролик для бізнесу', de: 'Werbespot für ein Unternehmen', en: 'Business commercial' } },
+    { cat: 'commercial', url: yt('vVZfKqmc66k'), t: { uk: 'Рекламний ролик для бізнесу', de: 'Werbespot für ein Unternehmen', en: 'Business commercial' } },
+    { cat: 'youtube', url: yt('swxGey1G864'), t: { uk: 'Інтерв’ю / подкаст', de: 'Interview / Podcast', en: 'Interview / podcast' } },
+    { cat: 'youtube', url: yt('i7dJ4lBJnUM'), t: { uk: 'Інтерв’ю / подкаст', de: 'Interview / Podcast', en: 'Interview / podcast' } },
+    { cat: 'backstage', url: yt('IKQkxi9SYB8'), t: { uk: 'Бекстейдж', de: 'Backstage', en: 'Backstage' } },
+    { cat: 'backstage', url: yt('P_HOrq2sq94'), t: { uk: 'Бекстейдж', de: 'Backstage', en: 'Backstage' } },
+    { cat: 'event', url: yt('V9d3YsegDYw'), t: { uk: 'Відео з заходу', de: 'Eventvideo', en: 'Event video' } },
+    { cat: 'event', url: yt('Tle2x2cvtEg'), t: { uk: 'Відео з заходу', de: 'Eventvideo', en: 'Event video' } },
+    { cat: 'ai', feat: true, url: yt('sHQ80dFHR1E'), t: { uk: 'AI-відео', de: 'KI-Video', en: 'AI video' } }
+  ];
+  var CATS = ['all','social','backstage','event','wedding','commercial','youtube','ai','business'];
+  var filter = 'all';
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]; }); }
+
+  function renderWorks() {
+    var f = document.getElementById('filters');
+    f.innerHTML = CATS.filter(function (c) { return c === 'all' || WORKS.some(function (w) { return w.cat === c; }); }).map(function (c) {
+      return '<button type="button" id="f-' + c + '" data-cat="' + c + '" aria-pressed="' + (c === filter) + '">' + esc(T[lang][c]) + '</button>';
+    }).join('');
+    f.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () { filter = b.dataset.cat; renderWorks(); });
+    });
+    var list = WORKS.filter(function (w) { return filter === 'all' || w.cat === filter || w.cat === 'showreel'; });
+    document.getElementById('works').innerHTML = list.map(function (w) {
+      var tag = w.url ? 'a' : 'div';
+      var vid = w.url ? (w.url.match(/[?&]v=([\w-]{11})/) || [])[1] : null;
+      var attrs = w.url ? ' href="' + esc(w.url) + '" target="_blank" rel="noopener"' + (vid ? ' data-vid="' + vid + '"' : '') : '';
+      return '<' + tag + ' class="work' + (w.feat ? ' feat' : '') + '"' + attrs + '>' +
+        '<div class="cover" style="background:' + GRAD[w.cat] + '">' +
+          (vid ? '<img class="thumb" src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg" alt="" loading="lazy">' : '<i class="bars" style="top:0"></i><i class="bars" style="bottom:0"></i>') +
+          '<span class="cat">' + esc(T[lang][w.cat]) + '</span>' +
+          (w.url ? '' : '<span class="ex">' + esc(T[lang].example) + '</span>') +
+          '<span class="play"><span><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></span>' +
+          (w.dur ? '<span class="dur">' + w.dur + '</span>' : '') +
+        '</div>' +
+        '<h3>' + esc(w.t[lang]) + '</h3>' +
+        (w.year ? '<p class="meta2">' + w.year + (w.roles ? ' · ' + w.roles.map(function (r) { return esc(T[lang][r]); }).join(', ') : '') + '</p>' : '<p class="meta2">' + esc(T[lang][w.cat]) + '</p>') +
+      '</' + tag + '>';
+    }).join('');
+  }
+
+  function route() {
+    var p = location.hash === '#portfolio';
+    document.getElementById('view-card').hidden = p;
+    document.getElementById('view-portfolio').hidden = !p;
+    document.getElementById('nav-card').setAttribute('aria-current', p ? 'false' : 'page');
+    document.getElementById('nav-portfolio').setAttribute('aria-current', p ? 'page' : 'false');
+  }
+  window.addEventListener('hashchange', function () { route(); window.scrollTo(0, 0); });
+  document.querySelectorAll('.langs button').forEach(function (b) {
+    b.addEventListener('click', renderWorks);
+  });
+  route();
+
+  var player = document.getElementById('player'), frame = document.getElementById('player-frame'), lastFocus = null;
+  function openPlayer(id) {
+    lastFocus = document.activeElement;
+    frame.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="YouTube video"></iframe>';
+    player.hidden = false;
+    document.body.style.overflow = 'hidden';
+    document.getElementById('player-close').focus();
+  }
+  function closePlayer() {
+    player.hidden = true; frame.innerHTML = ''; document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
+  }
+  document.getElementById('works').addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-vid]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault(); openPlayer(a.dataset.vid);
+  });
+  document.getElementById('player-close').addEventListener('click', closePlayer);
+  player.addEventListener('click', function (e) { if (e.target === player) closePlayer(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !player.hidden) closePlayer(); });
+
+  var saved = null;
+  try { saved = localStorage.getItem('card-lang'); } catch (e) {}
+  applyLang(T[saved] ? saved : 'uk');
+  renderWorks();
+  drawQR();
+})();
+</script>
+</body>
+</html>
