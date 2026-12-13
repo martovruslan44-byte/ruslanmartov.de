@@ -184,6 +184,8 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
 .player.v .player-box { width: min(420px, 100%, calc((100dvh - 120px) * 9 / 16)); }
 .player.v .player-frame { aspect-ratio: 9 / 16; }
 
+.grid > .subgrid { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 12px; }
+
 /* Desktop layout */
 @media (min-width: 900px) {
   body { padding-block: 32px 56px; }
@@ -206,7 +208,8 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
   .about h2 { font-size: 30px; }
   .grid { grid-template-columns: repeat(3, 1fr); gap: 28px 22px; }
   .work.feat { grid-column: auto; }
-  .grid.vgrid { grid-template-columns: repeat(4, 1fr); }
+  .grid.vgrid, .grid > .subgrid { grid-template-columns: repeat(4, 1fr); }
+  .grid > .subgrid { gap: 28px 22px; }
   .work.feat h3 { font-family: var(--font-body); font-weight: 700; font-size: 15px; }
   .work.feat .cover .play span { width: 44px; height: 44px; }
   #view-portfolio .cta { max-width: 380px; }
@@ -463,7 +466,8 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
     { cat: 'backstage', url: yt('P_HOrq2sq94'), t: { uk: 'Бекстейдж', de: 'Backstage', en: 'Backstage' } },
     { cat: 'event', url: yt('V9d3YsegDYw'), t: { uk: 'Відео з заходу', de: 'Eventvideo', en: 'Event video' } },
     { cat: 'event', url: yt('Tle2x2cvtEg'), t: { uk: 'Відео з заходу', de: 'Eventvideo', en: 'Event video' } },
-    { cat: 'ai', feat: true, url: yt('sHQ80dFHR1E'), t: { uk: 'AI-відео', de: 'KI-Video', en: 'AI video' } }
+    { cat: 'ai', feat: true, url: yt('sHQ80dFHR1E'), t: { uk: 'AI-відео', de: 'KI-Video', en: 'AI video' } },
+    { cat: 'ai', v: true, url: yt('EAG_i8L6rVE'), t: { uk: 'AI-відео', de: 'KI-Video', en: 'AI video' } }
   ];
   var CATS = ['concert','social','event','commercial','youtube','ai','backstage'];
   function countOf(c) { return WORKS.filter(function (w) { return w.cat === c; }).length; }
@@ -486,7 +490,7 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
     if (act) f.scrollLeft = Math.max(0, act.offsetLeft - f.offsetLeft - 24);
     var list = WORKS.filter(function (w) { return w.cat === filter; });
     document.getElementById('works').classList.toggle('vgrid', list.length > 0 && list.every(function (w) { return w.v; }));
-    document.getElementById('works').innerHTML = list.map(function (w) {
+    function card(w) {
       var tag = w.url ? 'a' : 'div';
       var vid = w.url ? (w.url.match(/[?&]v=([\w-]{11})/) || [])[1] : null;
       var attrs = w.url ? ' href="' + esc(w.url) + '" target="_blank" rel="noopener"' + (vid ? ' data-vid="' + vid + '"' : '') + (w.v ? ' data-v="1"' : '') : '';
@@ -500,7 +504,11 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
         '<h3>' + esc(w.t[lang]) + '</h3>' +
         (w.year ? '<p class="meta2">' + w.year + (w.roles ? ' · ' + w.roles.map(function (r) { return esc(T[lang][r]); }).join(', ') : '') + '</p>' : '') +
       '</' + tag + '>';
-    }).join('');
+    }
+    var hz = list.filter(function (w) { return !w.v; }), vt = list.filter(function (w) { return w.v; });
+    document.getElementById('works').innerHTML = (hz.length && vt.length)
+      ? hz.map(card).join('') + '<div class="subgrid">' + vt.map(card).join('') + '</div>'
+      : list.map(card).join('');
     if (!list.length) {
       document.getElementById('works').innerHTML = '<div class="empty"><strong>' + esc(T[lang].emptyTitle) + '</strong><p>' + esc(T[lang].emptyText) +
         '</p><a href="https://instagram.com/ruslan_martov" target="_blank" rel="noopener">@ruslan_martov \u2197</a></div>';
