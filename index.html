@@ -152,6 +152,10 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
 .filters .n { font: 500 11px/1 var(--font-mono); color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 3px 5px; }
 .filters button[aria-selected="true"] .n { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
 .filters .soon { font: 600 10px/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.subs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: -8px; }
+.subs button { font: 600 13px/1 var(--font-body); color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 9px 14px; cursor: pointer; }
+.subs button:hover { color: var(--fg); }
+.subs button[aria-pressed="true"] { color: var(--fg); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 .empty { grid-column: 1 / -1; border: 1px dashed var(--line); border-radius: 14px; padding: 36px 20px; text-align: center; display: flex; flex-direction: column; gap: 10px; align-items: center; }
 .empty strong { font-family: var(--font-display); font-weight: 500; font-size: 20px; }
 .empty p { margin: 0; color: var(--muted); max-width: 42ch; }
@@ -325,6 +329,7 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
       <p class="about-lead" data-i18n="aboutText4"></p>
     </div>
     <div class="filters" id="filters" role="group" aria-label="Categories"></div>
+    <div class="subs" id="subs" role="group" aria-label="Filter" hidden></div>
     <div class="grid" id="works"></div>
     <a class="cta" href="#card" data-i18n="cta">Зв'язатися зі мною</a>
   </div>
@@ -440,6 +445,7 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
     aboutText2: 'Обожнюю вкладати душу у свою творчість: передавати атмосферу, емоції та ваше бачення так, щоб кожен ролик був живим.',
     aboutText3: 'Знімаю та монтую рекламу, концерти, заходи, інтерв\u2019ю й подкасти, бекстейджі та контент для соцмереж. Реалізую ваш задум від ідеї до готового відео, використовуючи сучасну техніку, нові технології та штучний інтелект.',
     aboutText4: 'Нижче — приклади моїх робіт.',
+    s_all: 'Усі', s_event: 'Івенти', s_concert: 'Концерти', s_backstage: 'Бекстейджі', s_expert: 'Експертні відео', s_promo: 'Промо-ролики',
     live: 'Концерти, івенти, бекстейдж', concert: 'Концерти', soon: 'скоро', emptyTitle: 'Скоро тут з\u2019являться відео', emptyText: 'Я саме готую ці роботи для сайту. Поки що їх можна подивитися в Instagram.', showreel: 'Шоурил', social: 'Social Media', backstage: 'Бекстейджі', event: 'Івенти', wedding: 'Весілля', commercial: 'Реклама', youtube: 'Подкасти та інтерв\u2019ю', ai: 'AI-відео', business: 'Просування бізнесу',
     rShoot: 'Зйомка', rEdit: 'Монтаж', rColor: 'Колір'
   });
@@ -451,6 +457,7 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
     aboutText2: 'Ich stecke Herzblut in meine Arbeit und fange Atmosphäre, Emotionen und Ihre Vision so ein, dass jedes Video lebendig wirkt.',
     aboutText3: 'Ich drehe und schneide Werbung, Konzerte, Events, Interviews und Podcasts, Backstage-Videos und Social-Media-Content. Ich setze Ihre Idee von der ersten Skizze bis zum fertigen Video um – mit moderner Technik, neuen Technologien und künstlicher Intelligenz.',
     aboutText4: 'Unten finden Sie Beispiele meiner Arbeit.',
+    s_all: 'Alle', s_event: 'Events', s_concert: 'Konzerte', s_backstage: 'Backstage', s_expert: 'Experten-Videos', s_promo: 'Promo-Videos',
     live: 'Konzerte, Events, Backstage', concert: 'Konzerte', soon: 'bald', emptyTitle: 'Hier kommen bald Videos', emptyText: 'Ich bereite diese Arbeiten gerade für die Website vor. Bis dahin finden Sie sie auf Instagram.', showreel: 'Showreel', social: 'Social Media', backstage: 'Backstage', event: 'Events', wedding: 'Hochzeit', commercial: 'Werbung', youtube: 'Podcasts & Interviews', ai: 'KI-Video', business: 'Business-Marketing',
     rShoot: 'Dreh', rEdit: 'Schnitt', rColor: 'Color'
   });
@@ -462,6 +469,7 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
     aboutText2: 'I love putting my heart into my work: capturing the atmosphere, the emotion and your vision so that every video feels alive.',
     aboutText3: 'I shoot and edit commercials, concerts, events, interviews and podcasts, backstage videos and social media content. I take your idea from the first concept to the finished video, using modern equipment, new technology and artificial intelligence.',
     aboutText4: 'Below are examples of my work.',
+    s_all: 'All', s_event: 'Events', s_concert: 'Concerts', s_backstage: 'Backstage', s_expert: 'Expert videos', s_promo: 'Promo videos',
     live: 'Concerts, events, backstage', concert: 'Concerts', soon: 'soon', emptyTitle: 'Videos coming soon', emptyText: 'I am preparing these projects for the site. Meanwhile you can watch them on Instagram.', showreel: 'Showreel', social: 'Social Media', backstage: 'Backstage', event: 'Events', wedding: 'Wedding', commercial: 'Commercials', youtube: 'Podcasts & interviews', ai: 'AI video', business: 'Business promotion',
     rShoot: 'Shoot', rEdit: 'Edit', rColor: 'Color'
   });
@@ -481,8 +489,8 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
   };
   function yt(id) { return 'https://www.youtube.com/watch?v=' + id; }
   var WORKS = [
-    { cat: 'live', v: true, url: yt('erPFAZ7xN8Y'), t: { uk: 'Відео з концерту', de: 'Konzertvideo', en: 'Concert video' } },
-    { cat: 'live', v: true, url: yt('FsLc_tL2n9k'), t: { uk: 'Відео з заходу', de: 'Eventvideo', en: 'Event video' } },
+    { cat: 'live', v: true, sub: 'concert', url: yt('erPFAZ7xN8Y'), t: { uk: 'Відео з концерту', de: 'Konzertvideo', en: 'Concert video' } },
+    { cat: 'live', v: true, sub: 'event', url: yt('FsLc_tL2n9k'), t: { uk: 'Відео з заходу', de: 'Eventvideo', en: 'Event video' } },
     { cat: 'social', v: true, url: yt('Zax14gVUrA0'), t: { uk: 'Social Media', de: 'Social Media', en: 'Social Media' } },
     { cat: 'social', v: true, url: yt('bLYJCGMW9lQ'), t: { uk: 'Social Media', de: 'Social Media', en: 'Social Media' } },
     { cat: 'social', v: true, url: yt('jwicfoDrWNE'), t: { uk: 'Social Media', de: 'Social Media', en: 'Social Media' } },
@@ -493,16 +501,19 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
     { cat: 'commercial', url: yt('vVZfKqmc66k'), t: { uk: 'Рекламний ролик для бізнесу', de: 'Werbespot für ein Unternehmen', en: 'Business commercial' } },
     { cat: 'youtube', url: yt('swxGey1G864'), t: { uk: 'Інтерв’ю / подкаст', de: 'Interview / Podcast', en: 'Interview / podcast' } },
     { cat: 'youtube', url: yt('i7dJ4lBJnUM'), t: { uk: 'Інтерв’ю / подкаст', de: 'Interview / Podcast', en: 'Interview / podcast' } },
-    { cat: 'live', url: yt('V9d3YsegDYw'), t: { uk: 'Відео з заходу', de: 'Eventvideo', en: 'Event video' } },
-    { cat: 'live', url: yt('Tle2x2cvtEg'), t: { uk: 'Відео з заходу', de: 'Eventvideo', en: 'Event video' } },
-    { cat: 'live', url: yt('IKQkxi9SYB8'), t: { uk: 'Бекстейдж', de: 'Backstage', en: 'Backstage' } },
-    { cat: 'live', url: yt('P_HOrq2sq94'), t: { uk: 'Бекстейдж', de: 'Backstage', en: 'Backstage' } },
+    { cat: 'live', sub: 'event', url: yt('V9d3YsegDYw'), t: { uk: 'Відео з заходу', de: 'Eventvideo', en: 'Event video' } },
+    { cat: 'live', sub: 'event', url: yt('Tle2x2cvtEg'), t: { uk: 'Відео з заходу', de: 'Eventvideo', en: 'Event video' } },
+    { cat: 'live', sub: 'backstage', url: yt('IKQkxi9SYB8'), t: { uk: 'Бекстейдж', de: 'Backstage', en: 'Backstage' } },
+    { cat: 'live', sub: 'backstage', url: yt('P_HOrq2sq94'), t: { uk: 'Бекстейдж', de: 'Backstage', en: 'Backstage' } },
     { cat: 'ai', v: true, url: yt('EAG_i8L6rVE'), t: { uk: 'AI-відео', de: 'KI-Video', en: 'AI video' } },
     { cat: 'ai', v: true, url: yt('Ph3pUIapJfU'), t: { uk: 'AI-відео', de: 'KI-Video', en: 'AI video' } }
   ];
   var CATS = ['live','social','commercial','youtube','ai'];
   function countOf(c) { return WORKS.filter(function (w) { return w.cat === c; }).length; }
   var filter = CATS.filter(function (c) { return countOf(c) > 0; })[0] || CATS[0];
+  // Filters inside a tab. A chip shows only once at least one video in that tab is tagged with it.
+  var SUBS = { live: ['event', 'concert', 'backstage'], social: ['expert', 'promo'] };
+  var sub = 'all';
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]; }); }
 
@@ -511,7 +522,7 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
     var nv = Math.min(vt.length, 2), hc = hz.length >= 2 ? 2 : 1, rows = Math.ceil(hz.length / hc);
     var vrows = Math.ceil(vt.length / nv);
     var ratio = (nv * rows * 81 / 256) / (hc * vrows);
-    var lw = Math.min(60, Math.max(18, ratio / (1 + ratio) * 100)).toFixed(1);
+    var lw = Math.min(60, Math.max(10, ratio / (1 + ratio) * 100)).toFixed(1);
     return '<div class="mix' + (nv >= 2 ? ' stack' : '') + '" style="--lw:' + lw + '%;--nv:' + nv + ';--hc:' + hc + '">' +
       '<div class="mix-v">' + vt.map(card).join('') + '</div><div class="mix-h">' + hz.map(card).join('') + '</div></div>';
   }
@@ -524,11 +535,23 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
         (n ? '<span class="n">' + n + '</span>' : '<span class="soon">' + esc(T[lang].soon) + '</span>') + '</button>';
     }).join('');
     f.querySelectorAll('button').forEach(function (b) {
-      b.addEventListener('click', function () { filter = b.dataset.cat; renderWorks(); });
+      b.addEventListener('click', function () { filter = b.dataset.cat; sub = 'all'; renderWorks(); });
     });
     var act = f.querySelector('[aria-selected="true"]');
     if (act) f.scrollLeft = Math.max(0, act.offsetLeft - f.offsetLeft - 24);
-    var list = WORKS.filter(function (w) { return w.cat === filter; });
+    var inTab = WORKS.filter(function (w) { return w.cat === filter; });
+    var subs = (SUBS[filter] || []).filter(function (k) { return inTab.some(function (w) { return w.sub === k; }); });
+    var sb = document.getElementById('subs');
+    if (subs.length >= 2) {
+      sb.hidden = false;
+      sb.innerHTML = ['all'].concat(subs).map(function (k) {
+        return '<button type="button" id="s-' + k + '" data-sub="' + k + '" aria-pressed="' + (k === sub) + '">' + esc(T[lang]['s_' + k]) + '</button>';
+      }).join('');
+      sb.querySelectorAll('button').forEach(function (b) {
+        b.addEventListener('click', function () { sub = b.dataset.sub; renderWorks(); });
+      });
+    } else { sb.hidden = true; sb.innerHTML = ''; sub = 'all'; }
+    var list = inTab.filter(function (w) { return sub === 'all' || w.sub === sub; });
     document.getElementById('works').classList.toggle('vgrid', list.length > 0 && list.every(function (w) { return w.v; }));
     document.getElementById('works').classList.toggle('hgrid', list.length > 0 && list.every(function (w) { return !w.v; }));
     function card(w) {
