@@ -34,7 +34,7 @@
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; }
+body { margin: 0; overflow-x: clip; }
 img { max-width: 100%; }
 [hidden] { display: none !important; }
 body {
@@ -142,7 +142,8 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
 .brands li { font: 700 14px/1 var(--font-body); color: var(--fg); border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 10px 12px; letter-spacing: .02em; }
 .brands li.more { background: none; border-color: transparent; color: var(--muted); font-weight: 500; padding-inline: 4px; }
 .about .about-lead { color: var(--fg); font-weight: 600; }
-.filters { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line);
+.filters { display: flex; gap: 4px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; border-bottom: 1px solid var(--line);
+  overscroll-behavior-x: contain; touch-action: pan-x; -webkit-overflow-scrolling: touch;
   margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding-inline: max(16px, env(safe-area-inset-left, 0px)); }
 .filters::-webkit-scrollbar { display: none; }
 .filters button { flex: none; display: flex; align-items: center; gap: 8px; font: 600 14px/1 var(--font-body); color: var(--muted);
@@ -152,7 +153,10 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
 .filters .n { font: 500 11px/1 var(--font-mono); color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 3px 5px; }
 .filters button[aria-selected="true"] .n { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
 .filters .soon { font: 600 10px/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
-.subs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: -8px; }
+.pf-bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; display: flex; flex-direction: column; gap: 12px; padding-bottom: 12px;
+  margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding-inline: max(16px, env(safe-area-inset-left, 0px));
+  background: rgba(10, 10, 11, .9); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.subs { display: flex; flex-wrap: wrap; gap: 8px; }
 .subs button { font: 600 13px/1 var(--font-body); color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 9px 14px; cursor: pointer; }
 .subs button:hover { color: var(--fg); }
 .subs button[aria-pressed="true"] { color: var(--fg); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
@@ -160,7 +164,7 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
 .empty strong { font-family: var(--font-display); font-weight: 500; font-size: 20px; }
 .empty p { margin: 0; color: var(--muted); max-width: 42ch; }
 .empty a { color: var(--accent); font-weight: 700; text-decoration: none; }
-@media (min-width: 900px) { .filters { margin-inline: 0; padding-inline: 0; } }
+@media (min-width: 900px) { .filters { margin-inline: 0; padding-inline: 0; } .pf-bar { margin-inline: 0; padding-inline: 0; } }
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
 .work { display: flex; flex-direction: column; gap: 8px; min-width: 0; color: inherit; text-decoration: none; }
 .work.feat { grid-column: 1 / -1; }
@@ -328,8 +332,10 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
       <p data-i18n="aboutText3"></p>
       <p class="about-lead" data-i18n="aboutText4"></p>
     </div>
-    <div class="filters" id="filters" role="group" aria-label="Categories"></div>
-    <div class="subs" id="subs" role="group" aria-label="Filter" hidden></div>
+    <div class="pf-bar">
+      <div class="filters" id="filters" role="group" aria-label="Categories"></div>
+      <div class="subs" id="subs" role="group" aria-label="Filter" hidden></div>
+    </div>
     <div class="grid" id="works"></div>
     <a class="cta" href="#card" data-i18n="cta">Зв'язатися зі мною</a>
   </div>
@@ -526,6 +532,16 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
     return '<div class="mix' + (nv >= 2 ? ' stack' : '') + '" style="--lw:' + lw + '%;--nv:' + nv + ';--hc:' + hc + '">' +
       '<div class="mix-v">' + vt.map(card).join('') + '</div><div class="mix-h">' + hz.map(card).join('') + '</div></div>';
   }
+  function keepBar(change) {
+    // switching tabs must not move the pinned bar: keep the page tall enough and the grid right under the bar
+    var bar = document.querySelector('.pf-bar'), grid = document.getElementById('works');
+    var pinned = bar.getBoundingClientRect().top <= 8;
+    if (pinned) grid.style.minHeight = (window.innerHeight - bar.offsetHeight) + 'px';
+    change(); renderWorks();
+    if (!pinned) return;
+    var y = window.scrollY + grid.getBoundingClientRect().top - bar.offsetHeight - 12;
+    window.scrollTo(0, Math.max(0, y));
+  }
   function renderWorks() {
     var f = document.getElementById('filters');
     f.setAttribute('role', 'tablist');
@@ -535,7 +551,7 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
         (n ? '<span class="n">' + n + '</span>' : '<span class="soon">' + esc(T[lang].soon) + '</span>') + '</button>';
     }).join('');
     f.querySelectorAll('button').forEach(function (b) {
-      b.addEventListener('click', function () { filter = b.dataset.cat; sub = 'all'; renderWorks(); });
+      b.addEventListener('click', function () { keepBar(function () { filter = b.dataset.cat; sub = 'all'; }); });
     });
     var act = f.querySelector('[aria-selected="true"]');
     if (act) f.scrollLeft = Math.max(0, act.offsetLeft - f.offsetLeft - 24);
@@ -548,7 +564,7 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
         return '<button type="button" id="s-' + k + '" data-sub="' + k + '" aria-pressed="' + (k === sub) + '">' + esc(T[lang]['s_' + k]) + '</button>';
       }).join('');
       sb.querySelectorAll('button').forEach(function (b) {
-        b.addEventListener('click', function () { sub = b.dataset.sub; renderWorks(); });
+        b.addEventListener('click', function () { keepBar(function () { sub = b.dataset.sub; }); });
       });
     } else { sb.hidden = true; sb.innerHTML = ''; sub = 'all'; }
     var list = inTab.filter(function (w) { return sub === 'all' || w.sub === sub; });
