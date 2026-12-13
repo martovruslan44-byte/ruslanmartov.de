@@ -184,7 +184,8 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
 .player.v .player-box { width: min(420px, 100%, calc((100dvh - 120px) * 9 / 16)); }
 .player.v .player-frame { aspect-ratio: 9 / 16; }
 
-.grid > .subgrid { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 12px; }
+.grid > .mix { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: start; }
+.mix-v, .mix-h { display: grid; gap: 12px; min-width: 0; }
 
 /* Desktop layout */
 @media (min-width: 900px) {
@@ -208,8 +209,10 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
   .about h2 { font-size: 30px; }
   .grid { grid-template-columns: repeat(3, 1fr); gap: 28px 22px; }
   .work.feat { grid-column: auto; }
-  .grid.vgrid, .grid > .subgrid { grid-template-columns: repeat(4, 1fr); }
-  .grid > .subgrid { gap: 28px 22px; }
+  .grid.vgrid { grid-template-columns: repeat(4, 1fr); }
+  .grid > .mix { grid-template-columns: minmax(0, 1fr) minmax(0, 3.2fr); gap: 22px; }
+  .mix-v, .mix-h { gap: 22px; }
+  .mix-h { grid-template-columns: repeat(2, 1fr); }
   .work.feat h3 { font-family: var(--font-body); font-weight: 700; font-size: 15px; }
   .work.feat .cover .play span { width: 44px; height: 44px; }
   #view-portfolio .cta { max-width: 380px; }
@@ -510,7 +513,7 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
     }
     var hz = list.filter(function (w) { return !w.v; }), vt = list.filter(function (w) { return w.v; });
     document.getElementById('works').innerHTML = (hz.length && vt.length)
-      ? hz.map(card).join('') + '<div class="subgrid">' + vt.map(card).join('') + '</div>'
+      ? '<div class="mix"><div class="mix-v">' + vt.map(card).join('') + '</div><div class="mix-h">' + hz.map(card).join('') + '</div></div>'
       : list.map(card).join('');
     if (!list.length) {
       document.getElementById('works').innerHTML = '<div class="empty"><strong>' + esc(T[lang].emptyTitle) + '</strong><p>' + esc(T[lang].emptyText) +
