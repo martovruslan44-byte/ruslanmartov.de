@@ -186,6 +186,8 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
 
 .grid > .mix { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: start; }
 .mix-v, .mix-h { display: grid; gap: 12px; min-width: 0; }
+.grid > .mix.stack { grid-template-columns: minmax(0, 1fr); }
+.mix.stack .mix-v, .mix.stack .mix-h { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 /* Desktop layout */
 @media (min-width: 900px) {
@@ -210,9 +212,10 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
   .grid { grid-template-columns: repeat(3, 1fr); gap: 28px 22px; }
   .work.feat { grid-column: auto; }
   .grid.vgrid { grid-template-columns: repeat(4, 1fr); }
-  .grid > .mix { grid-template-columns: minmax(0, 1fr) minmax(0, 3.2fr); gap: 22px; }
+  .grid > .mix, .grid > .mix.stack { grid-template-columns: minmax(0, var(--lw, 24%)) minmax(0, 1fr); gap: 22px; }
   .mix-v, .mix-h { gap: 22px; }
-  .mix-h { grid-template-columns: repeat(2, 1fr); }
+  .mix-v, .mix.stack .mix-v { grid-template-columns: repeat(var(--nv, 1), minmax(0, 1fr)); }
+  .mix-h, .mix.stack .mix-h { grid-template-columns: repeat(var(--hc, 2), minmax(0, 1fr)); }
   .work.feat h3 { font-family: var(--font-body); font-weight: 700; font-size: 15px; }
   .work.feat .cover .play span { width: 44px; height: 44px; }
   #view-portfolio .cta { max-width: 380px; }
@@ -458,6 +461,7 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
   function yt(id) { return 'https://www.youtube.com/watch?v=' + id; }
   var WORKS = [
     { cat: 'live', v: true, url: yt('erPFAZ7xN8Y'), t: { uk: 'Відео з концерту', de: 'Konzertvideo', en: 'Concert video' } },
+    { cat: 'live', v: true, url: yt('FsLc_tL2n9k'), t: { uk: 'Відео з заходу', de: 'Eventvideo', en: 'Event video' } },
     { cat: 'social', v: true, url: yt('Zax14gVUrA0'), t: { uk: 'Social Media', de: 'Social Media', en: 'Social Media' } },
     { cat: 'social', v: true, url: yt('bLYJCGMW9lQ'), t: { uk: 'Social Media', de: 'Social Media', en: 'Social Media' } },
     { cat: 'social', v: true, url: yt('jwicfoDrWNE'), t: { uk: 'Social Media', de: 'Social Media', en: 'Social Media' } },
@@ -481,6 +485,15 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]; }); }
 
+  // Vertical videos left, horizontal right; column widths chosen so both sides end at about the same height.
+  function mixHtml(vt, hz, card) {
+    var nv = Math.min(vt.length, 2), hc = hz.length >= 2 ? 2 : 1, rows = Math.ceil(hz.length / hc);
+    var vrows = Math.ceil(vt.length / nv);
+    var ratio = (nv * rows * 81 / 256) / (hc * vrows);
+    var lw = Math.min(60, Math.max(18, ratio / (1 + ratio) * 100)).toFixed(1);
+    return '<div class="mix' + (nv >= 2 ? ' stack' : '') + '" style="--lw:' + lw + '%;--nv:' + nv + ';--hc:' + hc + '">' +
+      '<div class="mix-v">' + vt.map(card).join('') + '</div><div class="mix-h">' + hz.map(card).join('') + '</div></div>';
+  }
   function renderWorks() {
     var f = document.getElementById('filters');
     f.setAttribute('role', 'tablist');
@@ -513,7 +526,7 @@ footer { text-align: center; font-family: var(--font-mono); font-size: 11px; col
     }
     var hz = list.filter(function (w) { return !w.v; }), vt = list.filter(function (w) { return w.v; });
     document.getElementById('works').innerHTML = (hz.length && vt.length)
-      ? '<div class="mix"><div class="mix-v">' + vt.map(card).join('') + '</div><div class="mix-h">' + hz.map(card).join('') + '</div></div>'
+      ? mixHtml(vt, hz, card)
       : list.map(card).join('');
     if (!list.length) {
       document.getElementById('works').innerHTML = '<div class="empty"><strong>' + esc(T[lang].emptyTitle) + '</strong><p>' + esc(T[lang].emptyText) +
