@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="uk">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -260,9 +260,9 @@ footer .legal a:hover { color: var(--fg); }
   <div class="topbar">
     <div class="tc" aria-hidden="true"><span class="dot"></span><span id="tc">00:00:00:00</span></div>
     <div class="langs" role="group" aria-label="Language">
-      <button type="button" id="lang-uk" data-lang="uk" aria-pressed="true">UA</button>
+      <button type="button" id="lang-en" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" id="lang-uk" data-lang="uk" aria-pressed="false">UA</button>
       <button type="button" id="lang-de" data-lang="de" aria-pressed="false">DE</button>
-      <button type="button" id="lang-en" data-lang="en" aria-pressed="false">EN</button>
     </div>
   </div>
 
@@ -689,7 +689,7 @@ footer .legal a:hover { color: var(--fg); }
 
   var saved = null;
   try { saved = localStorage.getItem('card-lang'); } catch (e) {}
-  applyLang(T[saved] ? saved : 'uk');
+  applyLang(T[saved] ? saved : 'en');
   renderWorks();
   drawQR();
 })();
