@@ -490,7 +490,7 @@ footer .legal a:hover { color: var(--fg); }
     aboutText4: 'View portfolio',
     ytNote: 'This video is hosted on YouTube. When you press “Play”, YouTube (Google) receives your IP address and other technical data.', ytPlay: 'Play', ytMore: 'Privacy policy',
     s_all: 'All', s_event: 'Events', s_concert: 'Concerts', s_backstage: 'Backstage', s_expert: 'Expert videos', s_promo: 'Promo videos',
-    live: 'Concerts, events, backstage', concert: 'Concerts', soon: 'soon', emptyTitle: 'Videos coming soon', emptyText: 'I am preparing these projects for the site. Meanwhile you can watch them on Instagram.', showreel: 'Showreel', social: 'Social Media', backstage: 'Backstage', event: 'Events', wedding: 'Wedding', commercial: 'Commercials', youtube: 'Podcasts & interviews', ai: 'AI video', business: 'Business promotion',
+    live: 'Concerts, events, backstage', concert: 'Concerts', soon: 'soon', emptyTitle: 'Videos coming soon', emptyText: 'I am preparing these projects for the site. Meanwhile you can watch them on Instagram.', showreel: 'Showreel', social: 'Social Media', backstage: 'Backstage', event: 'Events', wedding: 'Weddings', commercial: 'Commercials', youtube: 'Podcasts & interviews', ai: 'AI video', business: 'Business promotion',
     rShoot: 'Shoot', rEdit: 'Edit', rColor: 'Color'
   });
 
@@ -517,6 +517,9 @@ footer .legal a:hover { color: var(--fg); }
     { cat: 'social', v: true, sub: 'promo', url: yt('1Fhlgi4Wu4w'), t: { uk: 'Social Media', de: 'Social Media', en: 'Social Media' } },
     { cat: 'social', v: true, sub: 'expert', url: yt('1uj2W0XomdE'), t: { uk: 'Social Media', de: 'Social Media', en: 'Social Media' } },
     { cat: 'social', v: true, sub: 'expert', url: yt('gTlizOwrsgU'), t: { uk: 'Social Media', de: 'Social Media', en: 'Social Media' } },
+    { cat: 'wedding', url: yt('J7U0cYy7nIA'), t: { uk: 'Весілля', de: 'Hochzeit', en: 'Wedding' } },
+    { cat: 'wedding', url: yt('F7IyLhfsLBc'), t: { uk: 'Весілля', de: 'Hochzeit', en: 'Wedding' } },
+    { cat: 'wedding', url: yt('9hBw0ucUpSQ'), t: { uk: 'Весілля', de: 'Hochzeit', en: 'Wedding' } },
     { cat: 'commercial', url: yt('Npnd8ABefqA'), t: { uk: 'Рекламний ролик для бізнесу', de: 'Werbespot für ein Unternehmen', en: 'Business commercial' } },
     { cat: 'commercial', url: yt('vVZfKqmc66k'), t: { uk: 'Рекламний ролик для бізнесу', de: 'Werbespot für ein Unternehmen', en: 'Business commercial' } },
     { cat: 'youtube', url: yt('swxGey1G864'), t: { uk: 'Інтерв’ю / подкаст', de: 'Interview / Podcast', en: 'Interview / podcast' } },
@@ -528,7 +531,7 @@ footer .legal a:hover { color: var(--fg); }
     { cat: 'ai', v: true, url: yt('EAG_i8L6rVE'), t: { uk: 'AI-відео', de: 'KI-Video', en: 'AI video' } },
     { cat: 'ai', v: true, url: yt('Ph3pUIapJfU'), t: { uk: 'AI-відео', de: 'KI-Video', en: 'AI video' } }
   ];
-  var CATS = ['live','social','commercial','youtube','ai'];
+  var CATS = ['live','wedding','social','commercial','youtube','ai'];
   function countOf(c) { return WORKS.filter(function (w) { return w.cat === c; }).length; }
   var filter = CATS.filter(function (c) { return countOf(c) > 0; })[0] || CATS[0];
   // Filters inside a tab. A chip shows only once at least one video in that tab is tagged with it.
