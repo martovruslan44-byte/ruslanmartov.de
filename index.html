@@ -619,7 +619,11 @@ footer .legal a:hover { color: var(--fg); }
       document.getElementById('nav-' + k).setAttribute('aria-current', k === v ? 'page' : 'false');
     });
   }
-  window.addEventListener('hashchange', function () { route(); window.scrollTo(0, 0); });
+  window.addEventListener('hashchange', function () {
+    route(); window.scrollTo(0, 0);
+    // count each section (card, portfolio, about) as its own page in the visitor stats
+    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: '/' + (location.hash || '#card') });
+  });
   document.querySelectorAll('.langs button').forEach(function (b) {
     b.addEventListener('click', renderWorks);
   });
@@ -697,5 +701,6 @@ footer .legal a:hover { color: var(--fg); }
   drawQR();
 })();
 </script>
+<script data-goatcounter="https://ruslanmartov.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
